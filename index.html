@@ -1,0 +1,3482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURUM ✦ Instagram Comment Studio</title>
+<style>
+/* ================================================================
+   AURUM — Instagram Comment Studio
+   Design system: Obsidian & Gold (dark) / Porcelain (light)
+   ================================================================ */
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{height:100%}
+body{
+  min-height:100%;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px;line-height:1.5;color:var(--text);background:var(--bg0);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ---------- tokens ---------- */
+:root{
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r-xs:6px;--r-sm:9px;--r-md:12px;--r-lg:18px;--r-full:999px;
+  --ease:cubic-bezier(.2,.7,.3,1);
+  --t-fast:.14s var(--ease);--t-med:.22s var(--ease);
+}
+[data-theme="dark"]{
+  --bg0:#07070b;--bg1:#0c0c13;--bg2:#12121b;--bg3:#181824;--bg-hover:#1d1d2b;
+  --line:rgba(233,227,208,.08);--line2:rgba(233,227,208,.16);
+  --text:#ebe7dc;--muted:#98939f;--faint:#6a6675;
+  --gold:#d8a94e;--gold-2:#f0d193;--gold-ink:#161009;
+  --gold-dim:rgba(216,169,78,.13);--gold-line:rgba(216,169,78,.38);
+  --rose:#e2799f;--green:#6fce93;--red:#ec7370;
+  --shadow-1:0 1px 2px rgba(0,0,0,.5);
+  --shadow-2:0 2px 6px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  --shadow-glow:0 0 0 3px rgba(216,169,78,.16);
+  --glass:rgba(12,12,19,.82);
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg0:#f4f1ea;--bg1:#fbfaf6;--bg2:#ffffff;--bg3:#f2efe6;--bg-hover:#f7f4ec;
+  --line:rgba(30,27,18,.10);--line2:rgba(30,27,18,.20);
+  --text:#211f28;--muted:#6b675e;--faint:#9b968b;
+  --gold:#a67a22;--gold-2:#8a651b;--gold-ink:#fffbf2;
+  --gold-dim:rgba(166,122,34,.10);--gold-line:rgba(166,122,34,.42);
+  --rose:#bd4d76;--green:#2f8f56;--red:#c74a44;
+  --shadow-1:0 1px 2px rgba(60,50,20,.10);
+  --shadow-2:0 2px 6px rgba(60,50,20,.08),0 14px 34px rgba(60,50,20,.12);
+  --shadow-glow:0 0 0 3px rgba(166,122,34,.14);
+  --glass:rgba(251,250,246,.86);
+  color-scheme:light;
+}
+
+::selection{background:var(--gold);color:var(--gold-ink)}
+:focus{outline:none}
+:focus-visible{box-shadow:var(--shadow-glow);border-radius:var(--r-xs)}
+
+/* scrollbars */
+*{scrollbar-width:thin;scrollbar-color:rgba(216,169,78,.28) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(216,169,78,.22);border-radius:8px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(216,169,78,.45);background-clip:content-box}
+
+/* ---------- app frame ---------- */
+#app{min-height:100vh;display:flex;flex-direction:column}
+
+/* ---------- topbar ---------- */
+#topbar{
+  position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;
+  padding:0 clamp(12px,2.5vw,24px);height:62px;
+  background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;flex-shrink:0}
+.brand .mark{
+  width:32px;height:32px;display:grid;place-items:center;color:var(--gold);
+  border:1px solid var(--gold-line);border-radius:var(--r-sm);
+  background:linear-gradient(140deg,var(--gold-dim),transparent 70%);
+}
+.brand .mark .ic{width:17px;height:17px}
+.brand-name{
+  font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.24em;
+  line-height:1;color:var(--text);
+}
+.brand-sub{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+.searchbox{
+  flex:1 1 320px;max-width:560px;display:flex;align-items:center;gap:8px;
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-full);
+  padding:0 12px;height:40px;transition:border-color var(--t-fast),box-shadow var(--t-fast);
+}
+.searchbox:focus-within{border-color:var(--gold-line);box-shadow:var(--shadow-glow)}
+.searchbox .ic{width:15px;height:15px;color:var(--faint);flex-shrink:0}
+.searchbox input{
+  flex:1;min-width:0;background:none;border:none;color:var(--text);font-size:14px;font-family:var(--sans);height:100%;
+}
+.searchbox input::placeholder{color:var(--faint)}
+.searchbox kbd{
+  font-family:var(--mono);font-size:10.5px;color:var(--muted);
+  border:1px solid var(--line2);border-radius:5px;padding:1px 7px;background:var(--bg1);
+}
+.searchbox .icon-btn{width:26px;height:26px}
+
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:.01em;
+  border-radius:var(--r-sm);padding:9px 16px;min-height:38px;cursor:pointer;user-select:none;
+  border:1px solid var(--line2);background:var(--bg2);color:var(--text);
+  transition:transform var(--t-fast),border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast),filter var(--t-fast);
+  text-decoration:none;white-space:nowrap;
+}
+.btn:hover{border-color:var(--gold-line);transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn .ic{width:15px;height:15px}
+.btn.primary{
+  background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,#b8893a);
+  color:var(--gold-ink);border:none;box-shadow:var(--shadow-1),0 0 0 1px rgba(216,169,78,.25);
+}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.btn.danger:hover{border-color:var(--red);color:var(--red);filter:brightness(1.15)}
+.btn.sm{padding:6px 12px;min-height:32px;font-size:12.5px;border-radius:var(--r-xs)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:var(--r-sm);cursor:pointer;
+  border:1px solid var(--line2);background:var(--bg2);color:var(--muted);
+  transition:all var(--t-fast);flex-shrink:0;
+}
+.icon-btn:hover{color:var(--gold);border-color:var(--gold-line);transform:translateY(-1px)}
+.icon-btn .ic{width:17px;height:17px}
+.icon-btn.on{color:var(--gold);border-color:var(--gold-line);background:var(--gold-dim)}
+
+kbd.k{
+  font-family:var(--mono);font-size:10px;color:var(--muted);
+  border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--bg1);
+}
+
+/* ---------- shell ---------- */
+#shell{flex:1;display:grid;grid-template-columns:252px minmax(0,1fr)}
+
+/* ---------- sidebar ---------- */
+#side{
+  border-right:1px solid var(--line);background:var(--bg1);
+  padding:18px 0 24px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:4px;
+  position:sticky;top:62px;height:calc(100vh - 62px);
+}
+.navitem{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  background:none;border:none;border-left:2px solid transparent;cursor:pointer;
+  color:var(--muted);font-family:var(--sans);font-size:13.5px;font-weight:600;
+  padding:10px 16px 10px 20px;transition:all var(--t-fast);
+}
+.navitem:hover{color:var(--text);background:var(--bg-hover)}
+.navitem.on{color:var(--gold);border-left-color:var(--gold);background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.navitem .ic{width:16px;height:16px}
+.navitem .grow-lbl{flex:1}
+.tree-label{
+  font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+  padding:16px 20px 7px;
+}
+.cat-item{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer;
+  background:none;border:none;border-left:2px solid transparent;
+  color:var(--muted);font-family:var(--sans);font-size:12.8px;font-weight:500;
+  padding:6px 16px 6px 20px;transition:all var(--t-fast);
+}
+.cat-item:hover{color:var(--text);background:var(--bg-hover)}
+.cat-item.on{color:var(--gold);border-left-color:var(--gold);background:var(--gold-dim)}
+.cat-item .lbl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-item .n{
+  font-family:var(--mono);font-size:10px;color:var(--faint);
+  border:1px solid var(--line);border-radius:var(--r-full);padding:0 7px;line-height:16px;
+}
+.cat-item.on .n{color:var(--gold);border-color:var(--gold-line)}
+.side-foot{margin-top:auto;padding:16px 20px 0;font-size:10.5px;color:var(--faint);line-height:1.6}
+
+/* ---------- main ---------- */
+#main{min-width:0;padding:clamp(18px,3vw,34px) clamp(14px,3.4vw,44px) 90px;max-width:1060px;width:100%;margin:0 auto}
+.view{animation:viewIn .3s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.h-serif{font-family:var(--serif);font-weight:600;letter-spacing:.01em;margin:0;font-size:clamp(24px,4vw,32px)}
+.h-serif em{font-style:italic;color:var(--gold)}
+.page-sub{margin:5px 0 0;color:var(--muted);font-size:13.5px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.sec-label{
+  font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+  margin:26px 0 10px;display:flex;align-items:center;gap:10px;
+}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---------- comment of the day ---------- */
+.cotd{
+  position:relative;overflow:hidden;
+  border:1px solid var(--gold-line);border-radius:var(--r-lg);
+  background:
+    radial-gradient(420px 140px at 92% -30%,var(--gold-dim),transparent 70%),
+    linear-gradient(140deg,var(--bg2),var(--bg1));
+  padding:22px clamp(16px,3vw,30px);margin-bottom:20px;
+}
+.cotd .tag{
+  display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;
+}
+.cotd .tag .ic{width:12px;height:12px}
+.cotd .q{
+  font-family:var(--serif);font-style:italic;font-size:clamp(19px,3.2vw,26px);
+  line-height:1.35;margin:0 0 14px;color:var(--text);
+}
+.cotd .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px;
+}
+.toolbar select{width:auto;min-width:0}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;
+  font-size:12px;font-weight:600;font-family:var(--sans);
+  color:var(--muted);border:1px solid var(--line2);background:var(--bg2);
+  border-radius:var(--r-full);padding:6px 13px;min-height:32px;
+  transition:all var(--t-fast);
+}
+.pill:hover{border-color:var(--gold-line);color:var(--text)}
+.pill.on{color:var(--gold);border-color:var(--gold-line);background:var(--gold-dim)}
+.toolbar .spacer{flex:1}
+.count-info{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.03em}
+
+/* mobile category chips */
+#catChips{display:none;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#catChips::-webkit-scrollbar{display:none}
+#catChips .chip{
+  flex-shrink:0;font-size:12px;font-weight:600;font-family:var(--sans);
+  color:var(--muted);border:1px solid var(--line2);background:var(--bg2);
+  border-radius:var(--r-full);padding:7px 14px;cursor:pointer;transition:all var(--t-fast);white-space:nowrap;
+}
+#catChips .chip.on{color:var(--gold);border-color:var(--gold-line);background:var(--gold-dim)}
+
+/* ---------- recently used ---------- */
+#recentWrap{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#recentWrap::-webkit-scrollbar{display:none}
+.recent-chip{
+  flex-shrink:0;max-width:280px;display:flex;align-items:center;gap:8px;cursor:pointer;
+  font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--bg1);
+  border-radius:var(--r-full);padding:7px 14px;transition:all var(--t-fast);
+}
+.recent-chip:hover{color:var(--text);border-color:var(--gold-line)}
+.recent-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- bulk bar ---------- */
+#bulkBar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  position:sticky;top:74px;z-index:40;
+  background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--gold-line);border-radius:var(--r-md);
+  padding:10px 14px;margin-bottom:14px;
+}
+#bulkBar .lbl{font-size:13px;font-weight:700;color:var(--gold)}
+
+/* ---------- comment cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
+.card-c{
+  display:flex;flex-direction:column;gap:10px;position:relative;
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:14px 14px 11px;transition:border-color var(--t-fast),transform var(--t-fast),box-shadow var(--t-fast);
+}
+.card-c:hover{border-color:var(--gold-line);transform:translateY(-2px);box-shadow:var(--shadow-2)}
+.card-c .txt{
+  font-size:14px;line-height:1.45;cursor:pointer;flex:1;
+  overflow-wrap:anywhere;user-select:none;
+}
+.card-c .txt:hover{color:var(--gold-2)}
+[data-theme="light"] .card-c .txt:hover{color:var(--gold)}
+.card-c .meta{display:flex;align-items:center;gap:6px;min-height:22px}
+.badge-cat{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.badge-used{
+  font-family:var(--mono);font-size:9.5px;color:var(--gold);
+  border:1px solid var(--gold-line);border-radius:var(--r-full);padding:1px 8px;background:var(--gold-dim);
+}
+.card-c .acts{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.act{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;
+  width:30px;height:30px;border-radius:var(--r-xs);
+  background:none;border:none;color:var(--faint);
+  transition:all var(--t-fast);
+}
+.act:hover{color:var(--gold);background:var(--gold-dim)}
+.act .ic{width:15px;height:15px}
+.act.fav.on{color:var(--gold)}
+.act.fav.on .ic{fill:var(--gold)}
+.act .fillme path{fill:currentColor}
+.act .lblx{font-size:11.5px;font-weight:600}
+.act.wide{width:auto;padding:0 9px}
+.card-c.sel{border-color:var(--gold);box-shadow:var(--shadow-glow)}
+.card-c .bulkdot{
+  position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;
+  border:1.5px solid var(--line2);display:none;place-items:center;color:var(--gold-ink);
+  background:var(--bg2);font-size:10px;
+}
+body.bulk .bulkdot{display:grid}
+body.bulk .card-c.sel .bulkdot{background:var(--gold);border-color:var(--gold)}
+body.bulk .card-c .txt{padding-right:26px}
+body.bulk .card-c .acts{visibility:hidden}
+
+/* compact density */
+body.compact .cards{gap:8px}
+body.compact .card-c{padding:9px 11px 7px}
+body.compact .card-c .txt{font-size:13px}
+body.compact .card-c .meta{display:none}
+
+/* ---------- studio form ---------- */
+.form-card{
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(16px,3vw,26px);
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.field{margin-top:14px}
+.field label{
+  display:flex;align-items:baseline;gap:6px;
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:7px;
+}
+.field label .hint{font-weight:500;text-transform:none;letter-spacing:0;font-size:10.5px;color:var(--faint)}
+select,input[type="text"],input[type="password"],input[type="number"],textarea{
+  width:100%;background:var(--bg1);color:var(--text);font-family:var(--sans);font-size:14px;
+  border:1px solid var(--line2);border-radius:var(--r-sm);padding:10px 12px;
+  transition:border-color var(--t-fast),box-shadow var(--t-fast);
+}
+select:hover,input:hover,textarea:hover{border-color:var(--gold-line)}
+select:focus,input:focus,textarea:focus{border-color:var(--gold-line);box-shadow:var(--shadow-glow)}
+textarea{resize:vertical;min-height:76px;line-height:1.5}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:26px;background:none;cursor:pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--line2)}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;margin-top:-6.5px;
+  background:linear-gradient(135deg,var(--gold-2),var(--gold));border:none;box-shadow:var(--shadow-1);
+}
+input[type="range"]::-moz-range-track{height:3px;border-radius:2px;background:var(--line2)}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:none}
+.seg{display:flex;gap:0;border:1px solid var(--line2);border-radius:var(--r-sm);overflow:hidden}
+.seg .seg-btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+  background:var(--bg1);border:none;color:var(--muted);font-family:var(--sans);
+  font-size:12.5px;font-weight:600;padding:9px 10px;min-height:38px;transition:all var(--t-fast);
+}
+.seg .seg-btn+.seg-btn{border-left:1px solid var(--line2)}
+.seg .seg-btn:hover{color:var(--text)}
+.seg .seg-btn.on{background:var(--gold);color:var(--gold-ink)}
+.keyrow{display:flex;gap:8px}
+.keyrow input{flex:1}
+.linklike{
+  background:none;border:none;color:var(--gold);font-family:var(--sans);font-size:12px;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;padding:2px 0;
+}
+.linklike:hover{text-decoration:underline}
+.status-line{font-size:13px;color:var(--muted);min-height:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.status-line.err{color:var(--red)}
+.status-line.ok{color:var(--green)}
+.spin{
+  width:14px;height:14px;border-radius:50%;flex-shrink:0;
+  border:2px solid var(--gold-line);border-top-color:transparent;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.examples{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ex-chip{
+  font-size:11px;color:var(--muted);border:1px dashed var(--line2);background:none;
+  border-radius:var(--r-full);padding:4px 11px;cursor:pointer;transition:all var(--t-fast);font-family:var(--sans);
+}
+.ex-chip:hover{color:var(--gold);border-color:var(--gold-line)}
+
+/* ai results */
+.ai-res{border-color:var(--gold-line)}
+.ai-flag{
+  position:absolute;top:-9px;left:12px;font-size:9px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);background:var(--bg1);padding:0 8px;
+}
+
+/* history */
+details.hist{border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:10px;background:var(--bg2)}
+details.hist summary{
+  list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;
+  padding:12px 14px;font-size:12.5px;color:var(--muted);user-select:none;
+}
+details.hist summary::-webkit-details-marker{display:none}
+details.hist summary .when{font-family:var(--mono);font-size:11px;color:var(--faint)}
+details.hist summary .chev{margin-left:auto;color:var(--faint);transition:transform var(--t-med)}
+details.hist[open] summary .chev{transform:rotate(90deg)}
+details.hist .hist-body{padding:4px 14px 14px;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+details.hist .hist-body .card-c{background:var(--bg1)}
+
+/* ---------- insights ---------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.tile{
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:16px;display:flex;flex-direction:column;gap:2px;
+}
+.tile .k{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.tile .v{font-family:var(--serif);font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile .d{font-size:11.5px;color:var(--muted)}
+.tile.gold{border-color:var(--gold-line);background:linear-gradient(140deg,var(--gold-dim),var(--bg2) 60%)}
+.tile.gold .v{color:var(--gold)}
+.chart-card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 16px 12px;margin-top:12px}
+.chart-card h4{margin:0 0 12px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.chart-card canvas{width:100%;height:200px;display:block}
+.goalwrap{margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.goalbar{height:8px;border-radius:99px;background:var(--bg3);overflow:hidden;margin-top:12px}
+.goalbar>div{
+  height:100%;border-radius:99px;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-2));
+  transition:width .8s var(--ease);
+}
+.toplist{display:flex;flex-direction:column;gap:6px}
+.toplist .ti{
+  display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);
+  border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 12px;background:var(--bg2);
+}
+.toplist .ti .rank{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;width:16px;flex-shrink:0}
+.toplist .ti .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toplist .ti .n{font-family:var(--mono);font-size:10.5px;color:var(--gold)}
+
+/* ---------- my words ---------- */
+.mw-row{
+  display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r-sm);padding:10px 12px;margin-bottom:8px;transition:border-color var(--t-fast);
+}
+.mw-row:hover{border-color:var(--gold-line)}
+.mw-row .t{flex:1;font-size:13.5px;overflow-wrap:anywhere}
+.mw-row input{flex:1}
+.mw-empty{color:var(--faint);font-size:13px;padding:8px 2px;font-style:italic}
+
+/* ---------- settings ---------- */
+.set-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:16px 2px;border-bottom:1px solid var(--line);
+}
+.set-row:last-child{border-bottom:none}
+.set-row .info .st{font-size:14px;font-weight:600}
+.set-row .info .sd{font-size:12px;color:var(--muted);margin-top:2px}
+.set-row select{width:auto;min-width:130px}
+.about-box{font-size:12px;color:var(--faint);line-height:1.7;padding-top:14px}
+
+/* ---------- modals ---------- */
+.modal-back{
+  position:fixed;inset:0;z-index:90;background:rgba(4,4,8,.66);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+  animation:fadeIn .18s var(--ease);
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
+  background:var(--bg1);border:1px solid var(--line2);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-2);padding:clamp(18px,4vw,30px);
+  animation:popIn .24s var(--ease);
+}
+@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.modal .m-tag{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.modal h3{font-family:var(--serif);font-size:22px;margin:0 0 6px;font-weight:600}
+.modal .m-sub{font-size:13px;color:var(--muted);margin:0 0 18px}
+.quote-big{
+  font-family:var(--serif);font-style:italic;font-size:clamp(19px,3.6vw,26px);line-height:1.4;
+  margin:8px 0 20px;min-height:64px;
+}
+.quote-count{font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:8px}
+.m-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.m-acts .grow{flex:1}
+.kbd-table{width:100%;border-collapse:collapse;font-size:13px}
+.kbd-table td{padding:7px 6px;border-bottom:1px solid var(--line);color:var(--muted)}
+.kbd-table td:first-child{width:110px;white-space:nowrap}
+.shortcut-list{display:grid;gap:8px;margin:14px 0}
+.sc-row{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.sc-row .keys{display:flex;gap:4px;min-width:86px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:6px 14px;margin:8px 0 4px}
+.feat-grid .fi{font-size:12.5px;color:var(--muted);display:flex;gap:7px;align-items:baseline}
+.feat-grid .fi::before{content:"—";color:var(--gold)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:120;
+  display:flex;align-items:center;gap:14px;
+  background:var(--bg3);color:var(--text);border:1px solid var(--gold-line);
+  border-radius:var(--r-md);padding:11px 18px;font-size:13.5px;
+  box-shadow:var(--shadow-2);opacity:0;pointer-events:none;
+  transition:opacity var(--t-med),transform var(--t-med);max-width:min(92vw,480px);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast .toast-act{
+  background:none;border:none;color:var(--gold);font-weight:700;font-size:13px;cursor:pointer;
+  font-family:var(--sans);padding:2px 0;
+}
+.toast .toast-act:hover{text-decoration:underline}
+
+#confetti{position:fixed;inset:0;z-index:130;pointer-events:none}
+
+/* ---------- bottom nav (mobile) ---------- */
+#bottomNav{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  #shell{grid-template-columns:1fr}
+  #side{
+    position:fixed;inset:0 auto 0 0;width:274px;z-index:95;
+    transform:translateX(-102%);transition:transform .28s var(--ease);
+    box-shadow:var(--shadow-2);height:100vh;top:0;padding-top:10px;
+  }
+  #side.open{transform:none}
+  #sideScrim{position:fixed;inset:0;z-index:94;background:rgba(4,4,8,.5);backdrop-filter:blur(3px)}
+  #navToggle{display:inline-flex}
+  #rouletteTop .btn-lbl{display:none}
+}
+@media (min-width:961px){#navToggle{display:none}}
+@media (max-width:720px){
+  #topbar{gap:8px;padding:0 12px;height:56px}
+  .brand-sub{display:none}
+  .brand-name{font-size:15px;letter-spacing:.18em}
+  .brand .mark{width:28px;height:28px}
+  .searchbox{height:36px;padding:0 10px}
+  .searchbox kbd{display:none}
+  #helpBtn{display:none}
+  .form-grid{grid-template-columns:1fr}
+  #main{padding-bottom:120px}
+  #bottomNav{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  #bottomNav .bn{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+    background:none;border:none;color:var(--faint);font-size:9.5px;font-weight:600;
+    font-family:var(--sans);padding:6px 2px;cursor:pointer;border-radius:var(--r-sm);letter-spacing:.03em;
+    transition:color var(--t-fast);
+  }
+  #bottomNav .bn .ic{width:19px;height:19px}
+  #bottomNav .bn.on{color:var(--gold)}
+  #catChips{display:flex}
+  .head-actions .btn .btn-lbl{display:none}
+  .head-actions .btn{padding:9px 12px}
+}
+@media (max-width:480px){
+  .cards{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .toolbar{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ======= TOPBAR ======= -->
+  <header id="topbar">
+    <button id="navToggle" class="icon-btn" aria-label="Open menu"></button>
+    <div class="brand" id="brandHome">
+      <span class="mark"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2l7 7-7 13L5 9z"/><path d="M5 9h14"/></svg></span>
+      <div>
+        <span class="brand-name">AURUM</span>
+        <span class="brand-sub">Comment Studio</span>
+      </div>
+    </div>
+    <div class="searchbox">
+      <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="globalSearch" type="text" placeholder="Search all comments…" autocomplete="off" spellcheck="false">
+      <button id="searchClear" class="icon-btn" style="display:none" aria-label="Clear search"></button>
+      <kbd>/</kbd>
+    </div>
+    <div class="top-actions">
+      <button id="rouletteTop" class="btn" title="Random comment (R)"><span class="btn-lbl">Roulette</span></button>
+      <button id="helpBtn" class="icon-btn" title="Guide &amp; shortcuts (?)"></button>
+      <button id="themeBtn" class="icon-btn" title="Theme (T)"></button>
+    </div>
+  </header>
+
+  <div id="shell">
+
+    <!-- ======= SIDEBAR ======= -->
+    <aside id="side">
+      <nav id="sideNav"></nav>
+      <div id="catTree"></div>
+      <div class="side-foot">800 handcrafted comments<br>works fully offline<br><span style="color:var(--gold)">AURUM v2.0</span></div>
+    </aside>
+
+    <!-- ======= MAIN ======= -->
+    <main id="main">
+
+      <!-- LIBRARY -->
+      <section id="view-library" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="h-serif">The <em>Library</em></h1>
+            <p class="page-sub" id="libSub">800 handcrafted comments — click any card to copy it instantly.</p>
+          </div>
+          <div class="head-actions">
+            <button id="sendBtn" class="btn" title="Copy through comments one by one"><span class="btn-lbl">Send Mode</span></button>
+            <button id="bulkBtn" class="btn" title="Select many, copy all at once"><span class="btn-lbl">Bulk</span></button>
+            <button id="rouletteBtn" class="icon-btn" title="Random comment (R)"></button>
+            <button id="densityBtn" class="icon-btn" title="Cozy / compact cards"></button>
+          </div>
+        </div>
+
+        <div id="cotdBox" class="cotd">
+          <span class="tag" id="cotdTag">✦ Comment of the day</span>
+          <p class="q" id="cotdQ"></p>
+          <div class="acts">
+            <button id="cotdCopy" class="btn primary sm">Copy</button>
+            <button id="cotdStar" class="btn sm">Save</button>
+            <button id="cotdRemix" class="btn sm">Remix with AI</button>
+          </div>
+        </div>
+
+        <div id="catChips"></div>
+
+        <div class="toolbar">
+          <select id="sortSel" aria-label="Sort">
+            <option value="curated">Curated order</option>
+            <option value="short">Shortest first</option>
+            <option value="long">Longest first</option>
+            <option value="az">A → Z</option>
+            <option value="shuffle">Shuffle</option>
+          </select>
+          <select id="lenSel" aria-label="Length">
+            <option value="any">Any length</option>
+            <option value="short">Short</option>
+            <option value="med">Medium</option>
+            <option value="long">Long</option>
+          </select>
+          <button id="pillEmoji" class="pill">Emoji</button>
+          <button id="pillUnused" class="pill">Unused</button>
+          <button id="pillFav" class="pill">Favorites</button>
+          <span class="spacer"></span>
+          <span class="count-info" id="countInfo"></span>
+        </div>
+
+        <div id="recentWrap"></div>
+
+        <div id="bulkBar" style="display:none">
+          <span class="lbl" id="bulkCount">0 selected</span>
+          <span class="spacer" style="flex:1"></span>
+          <button id="bulkCopy" class="btn primary sm">Copy all</button>
+          <button id="bulkStar" class="btn sm">Star all</button>
+          <button id="bulkCancel" class="btn sm">Cancel</button>
+        </div>
+
+        <div id="cards" class="cards"></div>
+        <div class="center" style="text-align:center;margin-top:16px">
+          <button id="moreBtn" class="btn" style="display:none">Show more</button>
+        </div>
+      </section>
+
+      <!-- STUDIO -->
+      <section id="view-studio" class="view" style="display:none">
+        <div class="page-head">
+          <div>
+            <h1 class="h-serif">AI <em>Studio</em></h1>
+            <p class="page-sub">Paste the post's caption or top comments — the AI writes fresh comments that fit it, in your chosen style.</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="field" style="margin-top:0">
+            <label>Provider</label>
+            <div class="seg" id="provSeg">
+              <button class="seg-btn on" data-prov="gemini">Google Gemini</button>
+              <button class="seg-btn" data-prov="openrouter">OpenRouter</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Model <span class="hint">editable</span></label>
+              <input id="modelInp" list="modelList" autocomplete="off" spellcheck="false">
+              <datalist id="modelList"></datalist>
+            </div>
+            <div class="field">
+              <label>API key <span class="hint">stored only in this browser</span></label>
+              <div class="keyrow">
+                <input id="keyInp" type="password" placeholder="Paste your free API key" autocomplete="off">
+                <button id="keyEye" class="icon-btn" aria-label="Show key"></button>
+              </div>
+              <div style="display:flex;gap:12px;margin-top:8px;align-items:center">
+                <button id="testBtn" class="btn sm">Test key</button>
+                <span id="testStatus" class="status-line" style="flex:1"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Voice</label>
+              <select id="voiceSel">
+                <option value="girl">👩 Girl POV — model account</option>
+                <option value="uni">🌍 Universal — any account</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Post type</label>
+              <select id="postSel">
+                <option value="any">Any post</option>
+                <option value="reel">Reel / video</option>
+                <option value="photo">Photo / selfie</option>
+                <option value="meme">Meme</option>
+                <option value="brand">Brand / product</option>
+                <option value="travel">Travel / aesthetic</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Style</label>
+            <select id="styleSel">
+              <option value="mixed">🎲 Mix it up</option>
+              <option value="funny">😂 Funny</option>
+              <option value="sarcastic">🙄 Sarcastic</option>
+              <option value="classy">✨ Classy</option>
+              <option value="cheesy">🧀 Cheesy puns</option>
+              <option value="hype">🔥 Hype</option>
+              <option value="witty">🧠 Witty one-liner</option>
+              <option value="cute">🥰 Cute &amp; sweet</option>
+              <option value="deadpan">🧻 Dry / deadpan</option>
+              <option value="genz">🧃 Gen-Z slang</option>
+              <option value="poetic">🌙 Poetic</option>
+              <option value="relatable">🫠 Relatable &amp; self-deprecating</option>
+              <option value="chaotic">🌪️ Funny &amp; chaotic</option>
+              <option value="girl_savage">💅 Girl POV — savage</option>
+              <option value="girl_hype">👑 Girl POV — classy hype</option>
+            </select>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>How many</label>
+              <select id="countSel">
+                <option>3</option><option selected>5</option><option>8</option><option>10</option><option>12</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Creativity <span class="hint" id="creatVal">balanced</span></label>
+              <input id="creatSlider" type="range" min="70" max="140" value="100" step="5">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Post context <span class="hint">caption / top comments / what's in the post</span></label>
+            <textarea id="ctxTxt" placeholder='e.g. sunset beach reel, lo-fi music, caption: "another day in paradise" — top comments keep saying "goals 🔥"'></textarea>
+            <div class="examples" id="exChips">
+              <button class="ex-chip" data-ex="beach">🏖️ beach reel</button>
+              <button class="ex-chip" data-ex="selfie">🤳 hot selfie</button>
+              <button class="ex-chip" data-ex="meme">😂 meme</button>
+              <button class="ex-chip" data-ex="brand">👗 brand drop</button>
+              <button class="ex-chip" data-ex="gym">🏋️ gym reel</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Vibe reference <span class="hint">optional — a comment whose vibe the AI should match</span></label>
+            <textarea id="refTxt" placeholder="e.g. My toxic trait is thinking I can actually pull this off 😭" style="min-height:56px"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Extra instructions <span class="hint">optional</span></label>
+            <input id="extraInp" type="text" placeholder="e.g. mention the golden retriever in the video, keep it wholesome">
+          </div>
+
+          <div class="m-acts" style="margin-top:20px">
+            <button id="genBtn" class="btn primary">✦ Generate comments</button>
+            <span id="aiStatus" class="status-line" style="flex:1"></span>
+          </div>
+
+          <details class="hist" style="margin-top:18px">
+            <summary style="padding:8px 0;font-size:12.5px;color:var(--muted);cursor:pointer">ℹ️ How the AI part works — free keys, no signup cost</summary>
+            <ul style="color:var(--muted);font-size:12.5px;line-height:1.8;padding-left:18px;margin:6px 0 0">
+              <li><b>Gemini:</b> free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</li>
+              <li><b>OpenRouter:</b> free key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> — pick any model ending in <b>:free</b>.</li>
+              <li>Your key never leaves this browser (localStorage only).</li>
+              <li>More context = comments that fit the post better. Tap Generate again for different options.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="sec-label" id="aiResLabel" style="display:none">Fresh from the AI</div>
+        <div id="aiResults" class="cards"></div>
+        <div class="m-acts" id="aiActionsRow" style="display:none;margin-top:14px">
+          <button id="aiStarAll" class="btn sm">★ Save all to stash</button>
+          <button id="aiRegen" class="btn sm">↻ Regenerate</button>
+        </div>
+
+        <div class="sec-label" id="histLabel" style="display:none">History — last generations</div>
+        <div id="historyWrap"></div>
+      </section>
+
+      <!-- INSIGHTS -->
+      <section id="view-insights" class="view" style="display:none">
+        <div class="page-head">
+          <div>
+            <h1 class="h-serif">Insights</h1>
+            <p class="page-sub">Your commenting activity — every copy is tracked, everything stays on this device.</p>
+          </div>
+        </div>
+        <div class="tiles">
+          <div class="tile gold"><span class="k">Total copies</span><span class="v" id="insTotal">0</span><span class="d" id="insTotalD">all time</span></div>
+          <div class="tile"><span class="k">Unique used</span><span class="v" id="insUnique">0</span><span class="d" id="insUniqueD">different comments</span></div>
+          <div class="tile"><span class="k">Favorites</span><span class="v" id="insFavs">0</span><span class="d">in your stash</span></div>
+          <div class="tile"><span class="k">My words</span><span class="v" id="insCustom">0</span><span class="d">custom comments</span></div>
+          <div class="tile"><span class="k">Streak</span><span class="v" id="insStreak">0<span style="font-size:15px"> days</span></span><span class="d">consecutive days</span></div>
+          <div class="tile"><span class="k">Today</span><span class="v" id="insToday">0</span><span class="d" id="insTodayD">copies so far</span></div>
+        </div>
+
+        <div class="goalwrap">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+            <b style="font-size:14px" id="goalLabel">Daily goal — 20 copies</b>
+            <span class="count-info" id="goalHint">0 / 20</span>
+          </div>
+          <div class="goalbar"><div id="goalBarFill"></div></div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:10px">Change your daily goal in Settings. Hit it and the confetti is on us. 🎉</div>
+        </div>
+
+        <div class="chart-card">
+          <h4>Top categories by usage</h4>
+          <canvas id="catChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h4>Last 14 days</h4>
+          <canvas id="dayChart"></canvas>
+        </div>
+
+        <div class="sec-label">Your greatest hits</div>
+        <div id="topList" class="toplist"></div>
+      </section>
+
+      <!-- MY WORDS -->
+      <section id="view-mywords" class="view" style="display:none">
+        <div class="page-head">
+          <div>
+            <h1 class="h-serif">My <em>Words</em></h1>
+            <p class="page-sub">Your own comments — saved on this device, searchable in the Library like everything else.</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="field" style="margin-top:0">
+            <label>Add your own comments <span class="hint">one per line</span></label>
+            <textarea id="mwAdd" placeholder="e.g. ok but the confidence in this one is unmatched 😌&#10;not me saving this for my next story 😭" style="min-height:96px"></textarea>
+            <div style="margin-top:10px"><button id="mwAddBtn" class="btn primary sm">+ Add to library</button></div>
+          </div>
+          <div class="field">
+            <label>Import a list <span class="hint">paste many lines at once</span></label>
+            <textarea id="mwPaste" placeholder="Paste a whole comment list here — one comment per line…" style="min-height:88px"></textarea>
+            <div style="margin-top:10px"><button id="mwImportBtn" class="btn sm">Import</button></div>
+          </div>
+        </div>
+
+        <div class="sec-label">Your words <span class="count-info" id="mwCount" style="margin-left:auto"></span></div>
+        <div id="mwList"></div>
+
+        <div class="sec-label">Backup &amp; export</div>
+        <div class="m-acts">
+          <button id="expJson" class="btn sm">⬇ Backup everything (.json)</button>
+          <button id="expTxt" class="btn sm">⬇ Export library (.txt)</button>
+          <label class="btn sm" style="cursor:pointer">⬆ Restore backup
+            <input id="impJson" type="file" accept=".json,application/json" style="display:none">
+          </label>
+        </div>
+        <p style="font-size:12px;color:var(--faint);margin-top:10px">Backup includes favorites, your words, usage stats and settings. The .txt export contains the full 800-comment library plus your words.</p>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view" style="display:none">
+        <div class="page-head">
+          <div>
+            <h1 class="h-serif">Settings</h1>
+            <p class="page-sub">Everything is stored locally in this browser — no accounts, no servers.</p>
+          </div>
+        </div>
+        <div class="form-card" style="padding-top:6px">
+          <div class="set-row">
+            <div class="info"><div class="st">Theme</div><div class="sd">Obsidian &amp; Gold, Porcelain, or follow your system</div></div>
+            <select id="setTheme">
+              <option value="dark">Obsidian (dark)</option>
+              <option value="light">Porcelain (light)</option>
+              <option value="auto">System</option>
+            </select>
+          </div>
+          <div class="set-row">
+            <div class="info"><div class="st">Card density</div><div class="sd">Cozy shows category tags, compact fits more on screen</div></div>
+            <select id="setDensity"><option value="cozy">Cozy</option><option value="compact">Compact</option></select>
+          </div>
+          <div class="set-row">
+            <div class="info"><div class="st">Daily goal</div><div class="sd">Copies per day — track it in Insights</div></div>
+            <select id="setGoal"><option>10</option><option>20</option><option>30</option><option>50</option><option>100</option></select>
+          </div>
+          <div class="set-row">
+            <div class="info"><div class="st">Sound effects</div><div class="sd">Tiny click when you copy</div></div>
+            <select id="setSound"><option value="off">Off</option><option value="on">On</option></select>
+          </div>
+          <div class="set-row">
+            <div class="info"><div class="st">Haptic feedback</div><div class="sd">Small vibration on copy (mobile)</div></div>
+            <select id="setHaptics"><option value="on">On</option><option value="off">Off</option></select>
+          </div>
+          <div class="set-row">
+            <div class="info"><div class="st">Usage data</div><div class="sd">Clear copy counts, streak and history (keeps favorites &amp; words)</div></div>
+            <button id="clearUsage" class="btn sm danger">Clear</button>
+          </div>
+          <div class="set-row">
+            <div class="info"><div class="st">Reset everything</div><div class="sd">Favorites, words, stats, settings — start fresh</div></div>
+            <button id="resetData" class="btn sm danger">Reset all</button>
+          </div>
+          <div class="about-box">
+            AURUM ✦ Comment Studio v2.0 — a single HTML file that runs anywhere, forever.<br>
+            800 handcrafted comments · AI writer (Gemini &amp; OpenRouter) · everything offline except AI.<br>
+            Paste responsibly: rotate your comments, the platform loves humans, not robots. 🤍
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======= BOTTOM NAV (mobile) ======= -->
+  <nav id="bottomNav"></nav>
+</div>
+
+<div id="modalRoot"></div>
+<canvas id="confetti"></canvas>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ================================================================
+   AURUM — core engine: data, theme, router, library, copy, roulette,
+   send mode, bulk, toasts, modals, shortcuts
+   ================================================================ */
+'use strict';
+
+/* ---------- data ---------- */
+const CATS = [
+ {
+  "id": "funny",
+  "label": "😂 Funny",
+  "group": "universal",
+  "items": [
+   "not me zooming in just to judge 😭",
+   "this post ate and left no crumbs 🍽️",
+   "my day is officially made, thank you 👏",
+   "who gave you the right to post this 😭",
+   "I was today years old when I saw this 🤯",
+   "bro really posted this and thought we'd survive 😂",
+   "this is my personality now, sorry 🤷‍♀️",
+   "I laughed way too hard at this 💀",
+   "explaining this to my therapist tomorrow 🛋️",
+   "my humor is broken and this just proved it 😂",
+   "this post should be illegal, too good 🚔",
+   "saw this, cried, now commenting 😭",
+   "okay but why is this actually a masterpiece 🖼️",
+   "the way I SCREAMED 😂",
+   "this is the content I pay the internet for 💯",
+   "my phone knew exactly what I needed today 📱",
+   "I don't deserve this post but I'll take it 🙏",
+   "bro is living proof posting is an art 🎨",
+   "this post woke up and chose greatness ☀️",
+   "imagine scrolling past this… couldn't be me 🙅",
+   "sending this to my group chat immediately 📲",
+   "the audacity to be this entertaining 😤",
+   "me pretending I'm not obsessed with this post 🤡",
+   "watched this 14 times, send help 🆘",
+   "this post understood the assignment 📝",
+   "certified banger, no notes 🎶",
+   "whoever scrolled past this, we're not friends 🚫",
+   "this is going straight into my saved folder 📌",
+   "not this post reading my mind 🧠",
+   "day officially ruined (I'm obsessed) 😂",
+   "this deserves a Pulitzer, not just likes 🏆",
+   "my mood just went from 0 to 100 📈",
+   "this post and I are in a relationship now 💍",
+   "dropped my phone from shock, thanks a lot 📳",
+   "the fact that this content is FREE?! 😳",
+   "woke up and chose to serve, I see 🍳",
+   "this is my roman empire now 🏛️",
+   "I'd pay for this content, no joke 💸",
+   "this post slapped me and I said thank you 🖐️",
+   "tell me you're a legend without telling me 👑",
+   "copying this energy for the rest of my life ✍️",
+   "funniest thing I've seen all week, hands down 🗓️",
+   "my standards are now sky high, thanks 🌟",
+   "caught in 4K being obsessed with this 📷",
+   "this post is my new happy place 😌",
+   "why is nobody talking about this?! 📢",
+   "this cured my Monday, honestly 💊",
+   "smiled like an idiot in public, thanks 😬",
+   "this just entered my top 5 posts ever 🏅",
+   "no thoughts, just this post on repeat 🔁"
+  ]
+ },
+ {
+  "id": "sarcastic",
+  "label": "🙄 Sarcastic",
+  "group": "universal",
+  "items": [
+   "wow thanks, I hate how good this is 🙃",
+   "oh sure, just post perfection, no big deal 😑",
+   "cool, my self esteem really needed that hit 💅",
+   "love how you're making everyone else look bad 😒",
+   "this is fine, I'm totally fine 🙃",
+   "sure, ruin all other posts for us, go ahead 😤",
+   "posting this on a Monday? bold move 🗓️",
+   "the confidence to post this… teach me 😮‍💨",
+   "I'm not jealous, I'm just documenting it 📋",
+   "wow, another masterpiece, you must be exhausted 🙄",
+   "the way this is about to be everyone's favorite 😐",
+   "sure, I blinked and missed… just kidding, I couldn't 🔎",
+   "this post really said “let me embarrass everyone else” 🥱",
+   "congrats on being the problem in my feed 😒",
+   "thanks for the unrealistic expectations, really 💅",
+   "this is so mid… said no one ever 😌",
+   "the ego on this post, honestly deserved 🤷",
+   "you really woke up and chose violence 🙄",
+   "ugh, another post to obsess over, thanks 😒",
+   "it's giving legend and I'm annoyed 😤",
+   "we get it, you're funny 🙄",
+   "posting bangers should require a permit 🚫",
+   "this post is showing off and I'm watching 😑",
+   "must be nice, being this good at posting 💅",
+   "the way I get to see excellence for free 😐",
+   "this post owes me an apology and a raise 🙃",
+   "slow clap for this one, truly 👏",
+   "sure, make the algorithm love you, why not 🙄",
+   "I'd say something witty but you took the bar 🤺",
+   "this is what peak performance looks like, apparently 🙃",
+   "oh you're “humble” and posting THIS? sure 😏",
+   "the internet is undefeated, and this post is why 🥲",
+   "everybody calm down, it's just a perfect post 😑",
+   "my eyes rolled so far back they saw the future 😒",
+   "great, now my feed has standards 💅",
+   "this post is doing too much… too much good 🙄",
+   "save some talent for the rest of us, please 😤",
+   "the audacity to make me feel things in public 🙃",
+   "this post thinks it's all that… it is 😒",
+   "a casual masterpiece? how modest of you 🙄",
+   "sure, I'll just drop everything and stare 😑",
+   "this level of posting should be illegal in 12 countries 🔥",
+   "the algorithm is playing favorites and honestly I see why 😏",
+   "wow, humble much? 😌",
+   "this post is a red flag for my productivity 🚩",
+   "I'll take more of this, please and thank you 🙃",
+   "this is showing off in post form 💅",
+   "no one: absolutely no one: this post: perfection 😐",
+   "this comment section doesn't deserve this post 😭",
+   "calm down, it's just a post… a legendary one 🙄"
+  ]
+ },
+ {
+  "id": "classy",
+  "label": "✨ Classy",
+  "group": "universal",
+  "items": [
+   "effortless, honestly ✨",
+   "this deserves a gallery wall 🖼️",
+   "simply iconic 👑",
+   "the taste? unmatched 🥂",
+   "posting art and calling it a feed 🎨",
+   "this is what excellence looks like ✨",
+   "your feed is my new mood board 📋",
+   "the standard just got raised 📈",
+   "pure class from top to bottom 💫",
+   "you never miss, do you 🥂",
+   "this belongs in a museum 🏛️",
+   "main character energy, always 🌟",
+   "the aesthetic is everything 😍",
+   "timeless, not trendy 💫",
+   "this post has range 🎭",
+   "quietly iconic, loudly applauded 👏",
+   "you make it look easy ✨",
+   "my new favorite post, instantly 🤍",
+   "elegance has a name and it's this post 🕊️",
+   "ten out of ten, no discussion 🔟",
+   "this belongs on a billboard 🌆",
+   "your content never misses 🎯",
+   "certified classic already 🏆",
+   "the polish on this post ✨",
+   "you're the moment and you know it 💅",
+   "feed goals aren't a myth after all 🌟",
+   "this post whispers luxury 💎",
+   "quality over quantity, always 🥂",
+   "the details are doing everything 🔍",
+   "this post has serious presence ✨",
+   "you came, you posted, you conquered 👑",
+   "award-winning content, truly 🏅",
+   "this belongs in a highlight reel forever 📽️",
+   "zero effort visible, all results 😌",
+   "you set the bar then pole vaulted over it 🤸",
+   "my loyalty to this post is lifelong now 🤝",
+   "simply couldn't scroll past this one 🙌",
+   "the confidence this post carries 💫",
+   "understated and unforgettable ✨",
+   "someone said “less is more” and you listened 🤍",
+   "iconic behavior only 🥂",
+   "this is exactly why I follow you 👏",
+   "the vibe here is immaculate 🌸",
+   "you posted straight from the top shelf 🥃",
+   "this post has expensive taste 🍾",
+   "grace, poise, and a flawless post 💫",
+   "this is what dream feeds are made of ✨",
+   "you've never posted a bad one, prove me wrong 🙃",
+   "keep setting the example 👑",
+   "a whole signature moment ✍️"
+  ]
+ },
+ {
+  "id": "cheesy",
+  "label": "🧀 Cheesy",
+  "group": "universal",
+  "items": [
+   "this post is grate, honestly 🧀",
+   "you've got a pizza my heart 🍕",
+   "this post means a latte to me ☕",
+   "donut ever stop posting 🍩",
+   "you're one in a melon 🍉",
+   "this post is tea-riffic 🍵",
+   "I'm nacho average fan 🧀",
+   "olive this post so much 🫒",
+   "you're my roll model 🥯",
+   "this post is un-berry-lievable 🍓",
+   "I'm going nuts over this post 🥜",
+   "this post is snow joke ❄️",
+   "this post is a-maize-ing 🌽",
+   "a round of a-plause for you 👏",
+   "I'm falling to pieces… chocolate ones 🍫",
+   "you're simply spec-taco-lar 🌮",
+   "this post has me feeling grape 🍇",
+   "love at first like is real ❤️",
+   "you're toastally amazing 🍞",
+   "you're kind of a big dill 🥒",
+   "this is proof you're souperior 🍜",
+   "you're the avocado to my toast 🥑",
+   "let's taco 'bout how good this is 🌮",
+   "this post can't be beet 🥬",
+   "I'm rooting for you like a carrot 🥕",
+   "this post made my day sunny side up 🍳",
+   "you're my butter half 🧈",
+   "peas accept my compliment 🫛",
+   "this post brew my mind ☕",
+   "you had me at first scroll 📜",
+   "I think you're really soda-mazing 🥤",
+   "this is my whole wheat world 🌎",
+   "you're pastastic 🍝",
+   "you're the balm, honestly 🧴",
+   "gimme s'more posts like this 🍫",
+   "whey too good, bro 💪",
+   "you're my significant otter 🦦",
+   "this post is the zest 🍋",
+   "muffin else matters when you post like this 🧁",
+   "this post is pear-fect 🍐",
+   "you're up to no gouda… actually, all gouda 🧀",
+   "you're a real fungi 🍄",
+   "I love you a waffle lot 🧇",
+   "you're exactly my cup of tea 🫖",
+   "this post deserves a toast 🥂",
+   "orange you glad you posted this 🍊",
+   "you're one tough cookie 🍪",
+   "this post is im-peck-ably good 🐦",
+   "you're the mac to my cheese 🧀",
+   "everything you post is a-peel-ing 🍌"
+  ]
+ },
+ {
+  "id": "hype",
+  "label": "🔥 Hype",
+  "group": "universal",
+  "items": [
+   "LET'S GOOO 🔥🔥",
+   "this deserves way more hype 📢",
+   "put this in the Louvre immediately 🖼️",
+   "screaming, crying, throwing confetti 🎉",
+   "biggest W of the day 🏆",
+   "my notification should've said “legend posted” 👑",
+   "this is elite behavior, truly 🔥",
+   "you're carrying the whole feed rn 💪",
+   "I'M SO PROUD OF YOU 🥹",
+   "this is the content I signed up for ✍️",
+   "stop playing, you're too good 😭🔥",
+   "on repeat, can't stop watching 🔁",
+   "you never miss, not once 🎯",
+   "THE talent 🙌",
+   "feed me more of this please 🍽️",
+   "you raised the bar, again 📈",
+   "unreal, unreal, UNREAL 🔥",
+   "this deserves its own world tour 🌍",
+   "I'd buy tickets to this content 🎫",
+   "go off, royal energy 👑",
+   "certified heat 🔥",
+   "front row seat to greatness 🎟️",
+   "you're the moment 🌟",
+   "mad I can't double tap twice 💢",
+   "this is the peak of the internet ⛰️",
+   "you basically invented posting 💡",
+   "ABSOLUTE SCENE STEALER 🔥",
+   "yelling about this to everyone I know 📣",
+   "you broke the scale, ten isn't enough 💯",
+   "bowing down rn 🙇",
+   "this needs to go viral, make it happen 🚀",
+   "unmatched, no debate 🔥",
+   "the run you're on is insane 📈",
+   "this is a cultural reset 🌍",
+   "you did THAT 💅",
+   "absolute cinema 🎬",
+   "this is clearly your season 🌟",
+   "posting bullets and never missing 🎯",
+   "the algorithm finally did something right 🤝",
+   "this is mandatory viewing 📢",
+   "you've got the sauce 🥫",
+   "history is being written in this post 📖",
+   "this is my Super Bowl 🏈",
+   "you always deliver, like the mail 📦",
+   "I'm obsessed and invested 💸",
+   "run and tell everybody 📣",
+   "biggest flex of the year 🏋️",
+   "you're the blueprint 📘",
+   "this post hits different, every time 🎯",
+   "W post, best post 🏆"
+  ]
+ },
+ {
+  "id": "witty",
+  "label": "🧠 Witty",
+  "group": "universal",
+  "items": [
+   "casually iconic, moving on 🚶",
+   "this post gets it 🤝",
+   "filed under: legendary 🗂️",
+   "this post just rearranged my priorities 🧠",
+   "the confidence is contagious 😮‍💨",
+   "I came, I saw, I double tapped ✌️",
+   "quietly one of the best posts ever 🤫",
+   "this post has layers, like onions 🧅",
+   "this post ordered dessert first 🍰",
+   "screenshot, saved, applied to my life 📸",
+   "someone requested a masterpiece, and here it is 🖼️",
+   "not all heroes wear capes, some just post 🦸",
+   "this post passed the vibe check ✅",
+   "my feed's new protagonist 🎬",
+   "plot twist: the post is the star ⭐",
+   "this deserves its own fan club 🎟️",
+   "a moment of silence for every other post 🤫",
+   "this belongs on the front page 📰",
+   "clever. very clever 🧠",
+   "certified fresh out the oven 🥖",
+   "the algorithm knows me too well 🤖",
+   "we stan a consistent legend 👏",
+   "read the room and owned it 👑",
+   "someone give this post a raise 💰",
+   "posting excellence as a hobby, apparently 🎨",
+   "just here before this blows up 🌊",
+   "first! to say this is amazing 🥇",
+   "the post did its homework 📚",
+   "unbothered, moisturized, posted flawlessly 💧",
+   "other posts walk, this one sprints 🏃",
+   "I have several thoughts, all of them good 🤔",
+   "the post took its vitamins, clearly 🍊",
+   "main character material, obviously ⭐",
+   "I'd frame this and hang it above my desk 🖼️",
+   "brought a plus one and it's called talent 🎁",
+   "the post has spoken, case closed ⚖️",
+   "your posting game is in its villain era 😈",
+   "caught me smiling at my phone like a fool 😏",
+   "a whole mood, packaged and delivered 📦",
+   "you're playing chess while we post checkers ♟️",
+   "and the mic drops 🎤",
+   "somewhere a marketing team is taking notes 📝",
+   "peak content, and we all know it ⛰️",
+   "the post elevates, the vibe ascends 🪽",
+   "you really said “watch this” and delivered 😮",
+   "attention all posts: this is the standard 📣",
+   "brought its A-game and a backup plan 🎒",
+   "not competition, just inspiration 😌",
+   "the hall of fame just called ☎️",
+   "and that's on consistency 💅"
+  ]
+ },
+ {
+  "id": "cute",
+  "label": "🥰 Cute",
+  "group": "universal",
+  "items": [
+   "ok but this is adorable?? 🥺",
+   "I'm not crying, you're crying 🥹",
+   "my heart just did a somersault 🤸",
+   "cuteness overload, I'm weak 😩",
+   "sending this to my mom, she'll love it 👩‍👧",
+   "this made me smile so big 😊",
+   "protect this post at all costs 🛡️",
+   "my day is officially brighter ☀️",
+   "cutest thing I've seen all week 🌸",
+   "little moments like this, I swear 🥰",
+   "my cold heart just melted 🫠",
+   "virtual hug to this post 🤗",
+   "pocket-sized happiness 🫧",
+   "butterflies, and I don't even know why 🦋",
+   "whoever needed this today, it's us 🫂",
+   "gentle reminder that this post exists 🌤️",
+   "self care in post form 🧖‍♀️",
+   "warm hug energy, seriously 🤍",
+   "I'd like to thank the academy and this post 🏆",
+   "sweetest corner of my feed 🍬",
+   "my serotonin just said thank you 🧠",
+   "gentle joy from the very first second 🌼",
+   "soft launch of my newest obsession 🥰",
+   "the way I gasped, gently 🫢",
+   "cute overload, calling it in 🚨",
+   "I'll be thinking about this at 2am 🌙",
+   "this post tucked me in and said goodnight 🛏️",
+   "pinned to the dashboard of my heart 📌",
+   "every feed needs a post like this 🌷",
+   "tiny post, giant warmth 🕯️",
+   "if happy was a post 🌈",
+   "cheeks hurt from smiling, worth it 😁",
+   "this post gets a gold star ⭐",
+   "coziest scroll of my day 🧣",
+   "I'm soft and this post is why 🧸",
+   "this belongs in a scrapbook of good days 📔",
+   "a whole plate of happiness 🍪",
+   "my spirit animal posted this 🐻",
+   "this post and I would be besties 🤝",
+   "heart eyes for days 😍",
+   "this post is a warm blanket 🛌",
+   "little bundle of joy, post edition 🎀",
+   "adopting this as my emotional support post 🧸",
+   "the cutest plot twist of my day 🌸",
+   "gentle applause from my heart 👏🥹",
+   "obsessed in the cutest way possible 💘",
+   "feels like a Sunday morning ☕",
+   "a sprinkle of joy, right on time 🍬",
+   "my inner child is doing a happy dance 💃",
+   "keep being adorable, the world needs it 🌍"
+  ]
+ },
+ {
+  "id": "deadpan",
+  "label": "🧻 Deadpan",
+  "group": "universal",
+  "items": [
+   "cool post. anyway. 🚶",
+   "I nodded. Once. Approvingly. 🙂",
+   "this is a post. a good one, even. 👍",
+   "mildly impressed. and I'm never impressed. 😐",
+   "I'd like to report a crime: this post being this good 🚔",
+   "yes. 👍",
+   "fine, I smiled. don't make it weird. 🙂",
+   "I've made a note. in pen. 🖊️",
+   "breaking news: local post absolutely nails it 📰",
+   "I'm not easily impressed, yet here we are 🤨",
+   "a solid 9. I round up for confidence 🔟",
+   "this post interrupted my scrolling. rude. great. 😒",
+   "my standards have been updated. thanks, I hate it. 🙂",
+   "I showed emotion. unplanned. 😑",
+   "printing this and sticking it on my fridge 🧲",
+   "I gasped quietly. they noticed anyway. 🤫",
+   "extraordinary claims require extraordinary posts. this qualifies. 📊",
+   "I re-read it. twice. on purpose. 📖",
+   "the post works. shocking, honestly. ⚡",
+   "you've been promoted to favorite poster, effective immediately 📈",
+   "day one of holding you to this standard forever 📏",
+   "I have no notes. only applause. 👏",
+   "an unexpected amount of emotion for a Tuesday 🗓️",
+   "I'm keeping this post for my records 📁",
+   "quietly outstanding. loudly commented. 💬",
+   "my day is ruined because nothing will top this 🙂",
+   "that's the post. that's the whole post. 👌",
+   "I laughed out loud. in public. my bad. 🙃",
+   "this is my third time here. no regrets. 🔁",
+   "a rare sight: quality content 👀",
+   "I ran the numbers. it's good. 🧮",
+   "the committee has approved this post 🏛️",
+   "archived under favorites, obviously 🗃️",
+   "I showed my mom. she also nodded. 👩",
+   "hype: met. expectations: exceeded. me: stunned. 😐",
+   "didn't have “great post” on my bingo card today 🎯",
+   "absolutely nothing wrong with this post. suspicious. 🧐",
+   "well, there goes my “seen it all” attitude 🎩",
+   "writing a strongly worded letter of praise ✉️",
+   "this post ended my doomscrolling. take the compliment. 📱",
+   "a moment of respect for this post. that's it. 🫡",
+   "statistically better than 99% of my feed 📊",
+   "I'll allow it. enthusiastically. 😐",
+   "consider me a fan. not that you asked. 🙃",
+   "my compliments to the poster. 👨‍🍳",
+   "new personal record for time spent smiling at a post ⏱️",
+   "this post just became part of my daily routine ☕",
+   "incredible. anyway, back to my boring life. 🚶",
+   "I blinked. still good. blinked again. still good. 👁️",
+   "five stars, would scroll again ⭐"
+  ]
+ },
+ {
+  "id": "genz",
+  "label": "🧃 Gen-Z",
+  "group": "universal",
+  "items": [
+   "this is giving everything it's gotta give 💅",
+   "no because this is actually so good 😭",
+   "the way I need everyone to see this 📢",
+   "not you posting a whole banger 🔥",
+   "it's the confidence for me 😌",
+   "periodt, that's final 💅",
+   "this post said “watch me” and ate 🔥",
+   "sheesh, calm down, legend 🧊",
+   "living for this energy ⚡",
+   "big W, drop it in the chat 🏆",
+   "rent free in my head since day one 🧠",
+   "you popped off with this one 🎤",
+   "I'm so seated for this content 🪑",
+   "this post is main character coded ⭐",
+   "valid. extremely valid. ✅",
+   "I fear this is the best post I've seen today 😭",
+   "you went OFF, and rightfully so 📣",
+   "the girls that get it, get it 🫶",
+   "you're doing amazing sweetie, truly 🥹",
+   "ok slay, we get it 💅",
+   "this post has no business being this good 😳",
+   "obsessed doesn't even cover it ✨",
+   "POV: you found the best post today 👀",
+   "top tier, certified classic behavior 🥇",
+   "real recognize real 👊",
+   "keeping it a hundred 💯",
+   "not a flaw in sight, how dare 😳",
+   "I said what I said: best post today 🗣️",
+   "drop the tutorial, I need to know 📖",
+   "you're THAT poster, and it shows 👑",
+   "this is a slay, certified 📜",
+   "no thoughts, just vibes and this post 🧃",
+   "followed so fast my phone spun 📲",
+   "bestie you DID this one 🫶",
+   "the confidence is jumping out 💃",
+   "not okay, in the good way 🫠",
+   "you're serving and I showed up with my plate 🍽️",
+   "core memory unlocked, thanks 🔑",
+   "so real, and I needed that today 🤍",
+   "it's giving ✨",
+   "you got the vibe memo and ran with it 📨",
+   "respectfully, you're a legend 🫡",
+   "lowkey the highlight of my scroll ✨",
+   "highkey obsessed, not even sorry 🔥",
+   "clout levels: dangerous 📈",
+   "this post is a 10, no calculator needed 🧮",
+   "vibing with this at a soul level ✨",
+   "you won the internet today, no contest 🏅",
+   "that's my daily dose of good content 💊",
+   "we're not ready, honestly 🥲"
+  ]
+ },
+ {
+  "id": "poetic",
+  "label": "🌙 Poetic",
+  "group": "universal",
+  "items": [
+   "this belongs in a poetry book 📖",
+   "soft, like morning light 🌅",
+   "the kind of post that stays with you 🌙",
+   "this feels like a deep breath 🍃",
+   "little piece of art, big feelings 🎨",
+   "this is what peaceful looks like ☁️",
+   "poetry, but make it visual 🖋️",
+   "this post hums like a good song 🎶",
+   "somewhere between art and magic ✨",
+   "this feels like golden hour, always 🌇",
+   "a post that feels like home 🏡",
+   "a love letter to every feed 💌",
+   "quiet confidence, loud impact 🌊",
+   "this post wears the sky well ☁️",
+   "the stillness in this, wow 🍂",
+   "you found beauty in the ordinary 🌾",
+   "this deserves a slow read and a warm drink ☕",
+   "timeless like an old photograph 📷",
+   "this post holds the room gently 🕯️",
+   "an exhale in post form 😮‍💨",
+   "where silence meets art, there's this 🌌",
+   "the kind of beauty you don't rush 🌹",
+   "feels like a favorite song's chorus 🎵",
+   "moonlight has competition now 🌕",
+   "gentle, but unforgettable 🕊️",
+   "this post tastes like rain in summer 🌧️",
+   "if serenity was a post 🪷",
+   "hanging this in the gallery of my mind 🖼️",
+   "the calm my feed needed 🤍",
+   "a whole quiet storm ⛈️",
+   "masterpiece, gently delivered 🕊️",
+   "this post has a heartbeat, I swear 💗",
+   "the details whisper, and I'm listening 👂",
+   "this is a pause button for my day ⏸️",
+   "art that makes the scroll worth it 🎨",
+   "feels like the last page of a good book 📚",
+   "cinematic without even trying 🎬",
+   "this post speaks fluent calm 🤍",
+   "some posts are windows, this one's a door 🚪",
+   "this is a quiet kind of wow 🌠",
+   "caught in the most flattering light 🌤️",
+   "feels like a Sunday reset 🧺",
+   "the softest flex 🪶",
+   "a gentle riot of pretty things 🌷",
+   "the whole feed dimmed its lights for this 🌆",
+   "somewhere, a poet just smiled 🖋️",
+   "if scrolling had a purpose, it's this 🌌",
+   "beauty is driving this post, clearly 🚙",
+   "aesthetic level: dreamlike 💭",
+   "the scroll ends here, no regrets 🌠"
+  ]
+ },
+ {
+  "id": "relatable",
+  "label": "🫠 Relatable",
+  "group": "universal",
+  "items": [
+   "My toxic trait is thinking I can actually pull this off 😭",
+   "Adding this to the list of things I'll never actually do 📝",
+   "Me watching this while eating snacks in bed 🍿",
+   "Why is this literally my entire personality right now 💀",
+   "I feel personally attacked by how accurate this is 👀",
+   "Sending this to my therapist so I don't have to explain myself 🧠",
+   "My last two brain cells working overtime to understand this ⚡",
+   "Currently pretending I have my life together like this ✨",
+   "Nobody asked, yet here I am taking notes ✍️",
+   "I came to Instagram to relax, not to be called out like this 😭",
+   "Doing everything except what I'm actually supposed to be doing 🏃‍♂️",
+   "This is the exact energy I needed before my 3rd coffee ☕",
+   "Me acting surprised when the consequences of my own actions show up 🤡",
+   "Just here to remind everyone I still exist 👋",
+   "Saving this for a future version of me who actually has discipline 📌",
+   "The algorithm knows me a little too well and I'm scared 🤖",
+   "I didn't choose this vibe, it chose me 😎",
+   "Trying to act normal after seeing this 😐",
+   "My screen time is definitely going up because of posts like this 📱",
+   "Overthinking this for the next 3 to 5 business days ⏳"
+  ]
+ },
+ {
+  "id": "sasshype",
+  "label": "😤 Sarcastic Hype",
+  "group": "universal",
+  "items": [
+   "Okay, save some talent for the rest of us 👏",
+   "Who gave you permission to go this hard? 🚨",
+   "I'm going to need you to calm down with this level of perfection 😤",
+   "Honestly, it's getting rude how good you make this look 🙄",
+   "Did it hurt? Carrying the whole algorithm on your back? 🏋️‍♂️",
+   "Just casually breaking the internet on a random day, okay ✨",
+   "Taking applications for a new best friend? Asking for myself 🙋‍♂️",
+   "This post just called me broke and unmotivated in 4K 📸",
+   "Stop setting the bar so high, some of us are tired 📉",
+   "Main character energy is off the charts right now 🎬",
+   "I'd hate on this, but I'm actually too impressed 🫡",
+   "NASA called, they found the center of the universe 🪐",
+   "Please drop a tutorial on how to be this effortlessly cool 🧊",
+   "Okay, we get it, you're thriving 🌟",
+   "Not to be dramatic, but this deserves a Nobel Prize 🏆",
+   "Paid actors couldn't even make it look this good 🎭",
+   "You really woke up and chose excellence today 💯",
+   "My jaw is currently on the floor, please send help 😱",
+   "Is there anything you're actually bad at? Asking for science 🔬",
+   "10/10, no notes, would recommend to a friend ⭐"
+  ]
+ },
+ {
+  "id": "chaotic",
+  "label": "🌪️ Funny Chaos",
+  "group": "universal",
+  "items": [
+   "Instruction unclear, ended up buying things I don't need 🛒",
+   "I have so many questions and zero desire to hear the answers 🤷‍♂️",
+   "Blink twice if you need help 😂",
+   "This feels illegal to watch for free 👀",
+   "Let's just pretend that went completely according to plan 👍",
+   "Who let them cook?? Because it smells amazing 👨‍🍳",
+   "The confidence here is louder than my alarm clock ⏰",
+   "Hold on, let me grab my popcorn for the comment section 🍿",
+   "Everything is fine, I'm totally fine 🔥",
+   "Plot twist nobody saw coming 🌀",
+   "We are witnessing peak internet right here 🏔️",
+   "Zero context needed, I fully support this chaos 🚀",
+   "My FBI agent is probably laughing at me watching this 🕵️‍♂️",
+   "Can someone translate this into \"I'm too tired for this\"? 😴",
+   "Bold of you to assume I have the attention span for this 🧠",
+   "Keep scrolling, nothing to see here except pure genius 🚶‍♂️",
+   "I'm just here for the drama in the replies 👇",
+   "This is why we can't have nice things 😭",
+   "Suddenly I'm an expert on this topic 🎓",
+   "Chaos coordinator reporting for duty 🫡"
+  ]
+ },
+ {
+  "id": "wander",
+  "label": "🧳 Aesthetic & Travel",
+  "group": "universal",
+  "items": [
+   "Currently packing my bags and abandoning all responsibilities 🧳",
+   "Does this come in a \"within my budget\" version? 💸",
+   "Viewing this from my desk while crying softly 💻",
+   "Looks great, will definitely attempt and fail miserably 🎨",
+   "Tell me the secret without telling me the secret 🤫",
+   "Manifesting this exact scenery for my next mental breakdown 🌴",
+   "Vibe check: passed with flying colors 🌈",
+   "How do I apply to live inside this aesthetic? 🏡",
+   "This cured my bad mood for approximately 12 seconds ✨",
+   "Need this injected directly into my veins 💉",
+   "Adding this to my vision board that I never look at 📋",
+   "Looks peaceful. Too peaceful. What's the catch? 🤨",
+   "My bank account started sweating just looking at this 💳",
+   "Mentally, I am already here 🧘‍♂️",
+   "Can we skip to the part where this is my daily routine? ⏭️",
+   "Aesthetic on point, reality probably chaotic 😂",
+   "I'm convinced we're not living on the same planet 🌍",
+   "Dropping everything to recreate this immediately 🏃‍♀️",
+   "The lighting here is brighter than my future ☀️",
+   "Just a casual flex, nothing to see here 💪"
+  ]
+ },
+ {
+  "id": "oneliners",
+  "label": "⚡ One-Liners",
+  "group": "universal",
+  "items": [
+   "Well, that escalated quickly 📈",
+   "Honestly, valid point 🤷‍♂️",
+   "No thoughts, just vibes 🫧",
+   "Say less, I'm in 🤝",
+   "The math isn't mathing here 🧮",
+   "Peak comedy right here 🎪",
+   "Underrated comment section today 👇",
+   "Living rent-free in my head now 🏠",
+   "Touché, internet, touché 🤺",
+   "Couldn't be me, honestly 🙅‍♂️",
+   "Rare W for the algorithm 🎯",
+   "Play stupid games, win stupid prizes 🎡",
+   "Silence speaks louder than words here 🤐",
+   "Let's normalize this immediately 📢",
+   "Hard pass, respectfully ✌️",
+   "You had one job 😭",
+   "Tell me you're iconic without telling me 👑",
+   "Certified classic already 💿",
+   "Do not try this at home (I definitely will) ⚠️",
+   "And that's on period 💅"
+  ]
+ },
+ {
+  "id": "gsavage",
+  "label": "💅 Savage",
+  "group": "girl",
+  "items": [
+   "ok but who allowed you to be this pretty, rude 😭",
+   "the audacity to look this good on a Tuesday 💅",
+   "I'm mad at how pretty you are, fix it 😤",
+   "posting this and walking away like you didn't ruin our self esteem 😌",
+   "the face card never declines, and honestly it's annoying 💳",
+   "you're not real, you're a filter, I refuse 😭",
+   "oh so we're all just out here being gorgeous? cool cool cool 😐",
+   "confidence through the roof and beauty to match, unfair 😤",
+   "came to hate, stayed to take notes 📒",
+   "drop the skincare routine or we have a problem 🧴",
+   "the way you never miss is genuinely suspicious 👀",
+   "I'd be jealous if I wasn't so busy being impressed 😤",
+   "you did NOT have to go this hard, and yet 😭",
+   "ok gorgeous, we get it 🙄 (affectionate)",
+   "no because why is my self esteem taking damage 😭",
+   "this should be illegal for my ego's sake 😭",
+   "the pretty privilege is jumping out 💅",
+   "scientists need to examine this level of pretty 🔬",
+   "you wake up like this? say it to my face 😭",
+   "my camera could never, and it knows 📷",
+   "she said “I own the room” and honestly she's right 😌",
+   "gatekeep this energy, it's too strong for the public 🔒",
+   "you're making the rest of us look bad and I'm too polite to sue 😭",
+   "the angles, the lighting, the nerve… drop the whole routine 🕵️‍♀️",
+   "the hair? the glow? the audacity? 😭"
+  ]
+ },
+ {
+  "id": "gfunny",
+  "label": "😂 Funny",
+  "group": "girl",
+  "items": [
+   "girl you can't just POST this, I have a life 😭",
+   "not you casually breaking the internet before lunch 💅",
+   "my group chat said “WHO IS SHE” and they meant it 📲",
+   "my camera roll is jealous of your camera roll 🤳",
+   "if I looked like this I'd never shut up, respectfully 🗣️",
+   "the way I ran here to comment first and still failed 😭",
+   "telling my grandkids about this post 🥹",
+   "my bad angle day just got worse, thanks 😭",
+   "girl you're doing too well, calm down 😭",
+   "my wifi refreshed itself just to load you properly 📶",
+   "not this being the highlight of my whole week 🥹",
+   "POV: you broke the algorithm with one post 👑",
+   "my stylist saw this and gave up 💅",
+   "even my mirror unfollowed me after this 😭",
+   "printing this for my vision board 🖨️",
+   "why is this post my emotional support person now 🫂",
+   "you post once and my whole feed loses its mind 🔥",
+   "my therapist hears about you every session now 🛋️",
+   "girl you have to warn us before posting, I wasn't ready 😭",
+   "and you posted this for FREE? for the algorithm?? 😭",
+   "my grandma called, she said you're stunning 📞",
+   "cancel my plans, I'm staring at this tonight 🚫",
+   "the group chat has been notified and they're SCREAMING 📣",
+   "not me taking notes like this is a masterclass 📒",
+   "girl you popped off, the girls are fed tonight 🍽️"
+  ]
+ },
+ {
+  "id": "ghype",
+  "label": "👑 Classy Hype",
+  "group": "girl",
+  "items": [
+   "ok but the elegance??? teach me 🥂",
+   "you're not just pretty, you're a whole moment 🌟",
+   "soft life energy and I'm here for it 💫",
+   "the grace is unmatched, seriously 🤍",
+   "girl you're the standard and the exception 📏",
+   "main character energy, and the camera knows it 🎬",
+   "the poise, the glow, the nerve… I love it here 🕯️",
+   "simply one of the best to ever do it 👑",
+   "classy never left, and neither did you 💐",
+   "making it look effortless is the real flex 😌",
+   "the kind of pretty that doesn't need a filter ✨",
+   "icons only, apparently 🥂",
+   "you carry every look like it was made for you 👗",
+   "her confidence isn't loud, it's permanent 💫",
+   "this is what knowing your worth looks like 💎",
+   "girls support girls, and this deserves all of it 🫶",
+   "you didn't follow the trend, you started it 👠",
+   "this whole post is dripping in taste 🍯",
+   "effortless, timeless, and honestly unfair 😌",
+   "the glow is spiritual at this point ✨",
+   "you're the moment, the movement, and the memo 📝",
+   "this is a whole campaign and you're the brand 📸",
+   "beauty plus brains plus timing: a dangerous combo 🧠",
+   "the consistency is honestly inspiring 📈",
+   "to whom it may concern: she's that girl 💌"
+  ]
+ },
+ {
+  "id": "gmemes",
+  "label": "🛍️ Memes & Brands",
+  "group": "girl",
+  "items": [
+   "this meme is my whole personality now 😭",
+   "the way I'd buy this in every color 💳",
+   "brand said “we're funny now” and I respect it 🤝",
+   "whoever runs this account deserves a raise and a hug 🫂",
+   "the only ad I'd watch on purpose 👀",
+   "the marketing team went to therapy and came back funnier 🛋️",
+   "not the brand being funnier than my friends 😭",
+   "take my money, this is not a drill 💸",
+   "this ad said “we know you” and it does 😳",
+   "the meme is a 10, the product is a 10, I'm overwhelmed 😭",
+   "brand really said “we have memes now” 💅",
+   "my cart is crying, my wallet is crying, I'm happy 😭",
+   "funniest thing a brand has done all year 🏅",
+   "the intern who made this deserves a vacation 🏖️",
+   "I hate how much I want this 😭",
+   "screenshotting this for my next existential crisis 😭",
+   "not the brand understanding girlhood better than my ex 😭",
+   "this is why I don't have money 💀",
+   "this ad is targeting me specifically and I'm okay with it 🎯",
+   "my budget said no, my heart said add to cart 🛒",
+   "this brand gets a follow and my last braincell 🧠",
+   "marketing level: psychology degree 🎓",
+   "the way this is funnier than half my feed 😭",
+   "I'm not the target audience, I'm the victim 🫠",
+   "this meme goes in the vault 🔐"
+  ]
+ },
+ {
+  "id": "gaesthetic",
+  "label": "💋 Baddie Aesthetic",
+  "group": "girl",
+  "items": [
+   "Okay main character, save some slay for the rest of us 💅✨",
+   "Ate and left zero crumbs, as usual 🍽️🔥",
+   "Stop setting the standard this high, I'm tired 😭💖",
+   "Excuse me, who gave you permission to look this good? 🚨😍",
+   "Currently taking notes on how to be this effortlessly iconic 📝✨",
+   "Just two queens hyping each other up in the algorithm 👑💕",
+   "My screen literally started glowing when this popped up 📱☀️",
+   "Serving face, serving vibe, serving everything 🥂💅",
+   "Brb, showing this to my hairdresser and praying for a miracle 💇‍♀️😭",
+   "How does it feel to be God's favorite? Asking for a friend 👀✨",
+   "The face card never declines, not even once 💳🔥",
+   "Okay gorgeous, we get it, you're thriving 🌸💫",
+   "Not to be dramatic, but I would go to war for this outfit 👗⚔️",
+   "Literally obsessed with this energy right now 💖⚡",
+   "Drop the skincare routine immediately, this is a robbery 🔫✨",
+   "You woke up and chose absolute perfection today 💯💋",
+   "I'm convinced we're not breathing the same air 🌍😭",
+   "Looking like a whole Pinterest board come to life 📌🌷",
+   "Babe, blink twice if you're actually an angel 👼✨",
+   "Sorry for breathing the same oxygen as you today 🙇‍♀️💖",
+   "This post just called me lazy in 4K resolution 📸😭",
+   "Putting this on my vision board immediately 🖼️✨",
+   "Okay, now turn around so we can see the full fit 💃🔥",
+   "Unfair how good the lighting treats you 💡😍",
+   "Certified baddie behavior, 10/10 no notes 💅⭐"
+  ]
+ },
+ {
+  "id": "gmath",
+  "label": "🧮 Girl Math",
+  "group": "girl",
+  "items": [
+   "Girl math is believing this is basically free 🛍️💅",
+   "Me pretending I don't have 47 tabs open in my brain right now 🧠✨",
+   "Adding this to my cart knowing full well I'm checking my bank app with one eye closed 💳🙈",
+   "I'm just a girl standing in front of a salad asking it to be pasta 🍝😭",
+   "My toxic trait is thinking I can recreate this in 10 minutes 🤡💄",
+   "Emotionally I am here, financially I am crying in the club 💸😭",
+   "Just here to remind everyone that iced coffee fixes 90% of my problems ☕💖",
+   "Me acting shocked when my impulse decisions have consequences 😱💅",
+   "Currently in my \"let's just wing it and hope for the best\" era ✨🦋",
+   "Why is adulting so loud? Can someone turn the volume down? 🔇😩",
+   "Buying cute outfits just to sit on my couch and scroll Instagram 👗🛋️",
+   "My love language is sending memes and never replying to actual texts 📱💀",
+   "Running on 4 hours of sleep, delusion, and lip gloss 💋⚡",
+   "If overthinking burned calories, I'd be a Victoria's Secret angel by now 👼🔥",
+   "Putting on mascara so people think I have my life together 👁️✨",
+   "Me ignoring all my responsibilities to watch this three times 🍿💅",
+   "I didn't choose the dramatic life, it chose me 🎭💖",
+   "Mentally on a yacht, physically staring at my laptop screen 🛥️💻",
+   "Everything is fine, I'm totally thriving (send snacks) 🍫😭",
+   "Manifesting a nap and a miracle right about now 🛌✨",
+   "Oops, did I say that out loud or just think it? 🤭💭",
+   "Keep calm and pretend it was part of the aesthetic 🌸😌",
+   "Brain says sleep, algorithm says just one more reel 📱🌙",
+   "Just a girl doing girl things (panic-cleaning before guests arrive) 🧹💨",
+   "Do I need it? No. Did I buy it anyway? Obviously 🛒💅"
+  ]
+ },
+ {
+  "id": "gmeme",
+  "label": "💀 Meme Reels",
+  "group": "girl",
+  "items": [
+   "Why did you have to call me out so loudly in front of everyone? 😭🚨",
+   "I feel personally attacked and I'm calling my lawyer ⚖️💀",
+   "Sending this to the group chat immediately, they need to see this 📲😂",
+   "Nobody asked, yet this is 100% accurate 🎯😭",
+   "My last two brain cells fighting for third place watching this 🧠⚡",
+   "Blink twice if you're spying on my daily routine 👀🕵️‍♀️",
+   "I came here to scroll in peace, not to be exposed like this 🙈💀",
+   "The accuracy is actually scary at this point 🤖😂",
+   "Hold on, let me grab my iced latte for this comment section ☕🍿",
+   "Plot twist that nobody on this planet asked for 🌀😭",
+   "Peak comedy, give the admin a raise immediately 💸👏",
+   "Me pretending I didn't just do this exact thing yesterday 🤡✨",
+   "Zero thoughts, just pure chaotic energy 🔥😂",
+   "Can we normalize not exposing my secrets on the timeline? 🤫😭",
+   "Why is this literally my entire personality summed up in 5 seconds? 💀💅",
+   "I'm laughing so I don't cry, honestly 😂💧",
+   "Tagging myself because this is clearly about me 🙋‍♀️✨",
+   "Who let them cook?? Because this is hilarious 👨‍🍳🔥",
+   "Watching this instead of fixing my sleep schedule 🌙📱",
+   "Honestly, valid point, I can't even argue 🤷‍♀️💅",
+   "The way I gasped—this feels illegal to watch 😱😂",
+   "Certified internet classic already 🏆💀",
+   "Tell me why my FBI agent is laughing right now 🕵️‍♀️😭",
+   "Saving this for when I need an excuse later 📌🤭",
+   "Well, that escalated faster than my mood swings 📈😂"
+  ]
+ },
+ {
+  "id": "gbrand",
+  "label": "💎 Brands & Fashion",
+  "group": "girl",
+  "items": [
+   "Okay, now how do I get on the PR list? Asking politely 💌✨",
+   "Take my money right now, I don't even need to see the price tag 💳🛍️",
+   "Tell your marketing team they deserve a massive raise 👏🔥",
+   "Does this come in a \"broke model\" discount code? Asking for me 💸😭",
+   "Dropping hints in my story hoping someone buys this for me 👀🎁",
+   "Whoever came up with this campaign is a literal genius 🧠✨",
+   "Stop tempting me, my wardrobe is already bursting at the seams 👗🚨",
+   "Obsessed is an understatement, I need ten of these immediately 💖🛒",
+   "Brb, convincing myself this is a \"business investment\" 💼💅",
+   "The aesthetic here is cleaner than my entire life right now ✨🧼",
+   "Okay, we're officially in love with this drop 😍🔥",
+   "Why did I just add the whole website to my wishlist? 📋😭",
+   "Manifesting a collab energy right here 🤝💫",
+   "This is the exact sign I needed to treat myself today 🥂🛍️",
+   "Honestly, iconic behavior from the brand as always 👑✨",
+   "Look at the details—you guys never miss 🎯💖",
+   "My bank account is sweating just looking at this post 💳💦",
+   "Adding this to my \"things I deserve\" list immediately 📝💅",
+   "Can we skip to the part where this arrives at my doorstep? 📦🚪",
+   "Vibe check: passed with flying colors 🌈✨",
+   "Seriously, how do you guys keep topping yourselves? 🚀🔥",
+   "Need this injected straight into my daily routine 💉💖",
+   "Just a casual flex on the timeline, love to see it 💪✨",
+   "Rating this a solid 100/10, no further questions ⭐💋",
+   "Shut up and take my card already 💳😭"
+  ]
+ }
+];
+const MINE_CAT = { id: 'mine', label: '✍️ My Words', group: 'mine' };
+const CATMAP = new Map();
+CATS.forEach(c => CATMAP.set(c.id, c));
+
+const HAS_EMOJI = /[\u{1F000}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
+
+/* ---------- local storage ---------- */
+const DB = {
+  get(k, d) { try { const v = localStorage.getItem('aurum_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('aurum_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const U = {
+  favs: DB.get('favs', []),
+  used: DB.get('used', {}),
+  days: DB.get('days', {}),
+  recents: DB.get('recents', []),
+  custom: DB.get('custom', []),
+  settings: Object.assign(
+    { theme: 'dark', density: 'cozy', goal: 20, sound: 'off', haptics: 'on' },
+    DB.get('settings', {})
+  )
+};
+function saveU() {
+  DB.set('favs', U.favs); DB.set('used', U.used); DB.set('days', U.days);
+  DB.set('recents', U.recents); DB.set('custom', U.custom); DB.set('settings', U.settings);
+}
+
+/* ---------- view state ---------- */
+const S = {
+  view: 'library', q: '', cat: 'all', sort: 'curated', len: 'any',
+  emojiOnly: false, unusedOnly: false, favOnly: false, shown: 60,
+  bulk: false, bulkSel: new Set(), shuffleSeed: null
+};
+let ALL = [];
+function rebuildAll() {
+  ALL = [];
+  CATS.forEach(c => c.items.forEach(t => ALL.push({ t, cat: c.id })));
+  U.custom.forEach(t => ALL.push({ t, cat: 'mine' }));
+}
+rebuildAll();
+const TEXT_CAT = new Map();
+CATS.forEach(c => c.items.forEach(t => TEXT_CAT.set(t, c)));
+MINE_CAT.group = 'mine';
+U.custom.forEach(t => TEXT_CAT.set(t, MINE_CAT));
+
+/* ---------- helpers ---------- */
+const $id = s => document.getElementById(s);
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function isFav(t) { return U.favs.includes(t); }
+function toggleFav(t) {
+  if (isFav(t)) { U.favs = U.favs.filter(x => x !== t); toast('Removed from stash'); }
+  else { U.favs.unshift(t); toast('Saved to your stash ★'); }
+  DB.set('favs', U.favs);
+}
+
+/* ---------- icons ---------- */
+const ICONS = {
+  x: '<path d="M18 6L6 18M6 6l12 12"/>',
+  check: '<path d="M20 6L9 17l-5-5"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  star: '<path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+  shuffle: '<path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  sliders: '<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6M9 8h6m2 8h6"/>',
+  chart: '<path d="M18 20V10M12 20V4M6 20v-6"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  trash: '<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+  wand: '<path d="M15 4V2m0 20v-2M8.5 8.5L7 7m10 10l-1.5-1.5M4 15H2m20-6h-2M6 18L3 21l1.5 1.5L7.5 19.5zM13 11l-2 2 1.5 1.5 2-2z"/>',
+  zap: '<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+  play: '<path d="M6 4l14 8-14 8z"/>',
+  chevR: '<path d="M9 18l6-6-6-6"/>',
+  eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="M17.9 17.9A10.4 10.4 0 0 1 12 20c-7 0-11-8-11-8a18.6 18.6 0 0 1 5.1-5.9M9.9 4.3A10.4 10.4 0 0 1 12 4c7 0 11 8 11 8a18.6 18.6 0 0 1-2.2 3.2M1 1l22 22"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+  undo: '<path d="M3 7v6h6"/><path d="M3 13a9 9 0 1 0 3-7.7L3 7"/>',
+  help: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 13h10"/>'
+};
+function svg(name, size, cls) {
+  return '<svg class="ic' + (cls ? ' ' + cls : '') + '" width="' + (size || 16) + '" height="' + (size || 16) +
+    '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
+}
+
+/* ---------- theme ---------- */
+function resolvedTheme() {
+  return U.settings.theme === 'auto'
+    ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+    : U.settings.theme;
+}
+function applyTheme() {
+  document.documentElement.dataset.theme = resolvedTheme();
+  $id('themeBtn').innerHTML = svg(resolvedTheme() === 'dark' ? 'moon' : 'sun', 17);
+  const st = $id('setTheme'); if (st) st.value = U.settings.theme;
+}
+function toggleTheme() {
+  U.settings.theme = resolvedTheme() === 'dark' ? 'light' : 'dark';
+  DB.set('settings', U.settings);
+  applyTheme();
+}
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (U.settings.theme === 'auto') applyTheme(); });
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function toast(msg, action) {
+  const t = $id('toast');
+  t.innerHTML = '';
+  t.appendChild(document.createTextNode(msg));
+  if (action) {
+    const b = el('button', 'toast-act', action.label);
+    b.addEventListener('click', () => { action.fn(); hideToast(); });
+    t.appendChild(b);
+  }
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, action ? 5000 : 1900);
+}
+function hideToast() { $id('toast').classList.remove('show'); }
+
+/* ---------- modal ---------- */
+const modalState = { open: false, onKey: null };
+function openModal(content, onKey) {
+  closeModal();
+  const back = el('div', 'modal-back');
+  const m = el('div', 'modal');
+  m.appendChild(content);
+  back.appendChild(m);
+  back.addEventListener('click', e => { if (e.target === back) closeModal(); });
+  $id('modalRoot').appendChild(back);
+  modalState.open = true; modalState.onKey = onKey || null;
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  $id('modalRoot').innerHTML = '';
+  modalState.open = false; modalState.onKey = null;
+  document.body.style.overflow = '';
+}
+
+/* ---------- copy ---------- */
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* fall through */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+async function copyComment(t, o) {
+  o = o || {};
+  const ok = await copyText(t);
+  if (ok) {
+    if (U.settings.haptics === 'on' && navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+    if (U.settings.sound === 'on') blip();
+    registerUse(t);
+    if (!o.silent) toast('Copied — go paste it ✦');
+  } else {
+    toast('Copy blocked — long-press the text to copy manually');
+  }
+  return ok;
+}
+function registerUse(t) {
+  U.used[t] = (U.used[t] || 0) + 1;
+  const d = todayKey();
+  U.days[d] = (U.days[d] || 0) + 1;
+  U.recents = [t].concat(U.recents.filter(x => x !== t)).slice(0, 12);
+  DB.set('used', U.used); DB.set('days', U.days); DB.set('recents', U.recents);
+  maybeCelebrate();
+  renderRecent();
+  if (S.view === 'library') renderCards();
+  if (S.view === 'insights') renderInsights();
+}
+
+/* ---------- router ---------- */
+const VIEWS = [
+  { id: 'library', label: 'Library', icon: 'book' },
+  { id: 'studio', label: 'Studio', icon: 'sparkles' },
+  { id: 'insights', label: 'Insights', icon: 'chart' },
+  { id: 'mywords', label: 'My Words', icon: 'pen' },
+  { id: 'settings', label: 'Settings', icon: 'sliders' }
+];
+function setView(v) {
+  S.view = v;
+  VIEWS.forEach(x => {
+    $id('view-' + x.id).style.display = x.id === v ? '' : 'none';
+  });
+  document.querySelectorAll('#sideNav .navitem').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  document.querySelectorAll('#bottomNav .bn').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  closeDrawer();
+  if (v === 'insights') renderInsights();
+  if (v === 'mywords') renderMyWords();
+  window.scrollTo({ top: 0 });
+}
+
+/* ---------- sidebar / nav ---------- */
+function buildSideNav() {
+  const nav = $id('sideNav');
+  nav.innerHTML = '';
+  VIEWS.forEach((v, i) => {
+    const b = el('button', 'navitem' + (S.view === v.id ? ' on' : ''));
+    b.dataset.view = v.id;
+    b.innerHTML = svg(v.icon, 16) + '<span class="grow-lbl">' + v.label + '</span>';
+    if (i < 5) b.appendChild(el('kbd', 'k', String(i + 1)));
+    b.addEventListener('click', () => setView(v.id));
+    nav.appendChild(b);
+  });
+}
+function catButton(cat, count) {
+  const b = el('button', 'cat-item' + (S.cat === cat.id ? ' on' : ''));
+  b.dataset.cat = cat.id;
+  b.innerHTML = '<span class="lbl">' + cat.label + '</span>';
+  b.appendChild(el('span', 'n', String(count)));
+  b.addEventListener('click', () => {
+    S.cat = cat.id; S.shown = 60;
+    refreshCatSelection(); renderCards(); setView('library');
+  });
+  return b;
+}
+function refreshCatSelection() {
+  document.querySelectorAll('.cat-item').forEach(b => b.classList.toggle('on', b.dataset.cat === S.cat));
+  document.querySelectorAll('#catChips .chip').forEach(c => c.classList.toggle('on', c.dataset.cat === S.cat));
+}
+function buildCatTree() {
+  const tree = $id('catTree');
+  tree.innerHTML = '';
+  const allBtn = el('button', 'cat-item' + (S.cat === 'all' ? ' on' : ''));
+  allBtn.dataset.cat = 'all';
+  allBtn.innerHTML = '<span class="lbl">All comments</span>';
+  allBtn.appendChild(el('span', 'n', String(ALL.length)));
+  allBtn.addEventListener('click', () => { S.cat = 'all'; S.shown = 60; refreshCatSelection(); renderCards(); setView('library'); });
+  tree.appendChild(allBtn);
+
+  const uni = CATS.filter(c => c.group === 'universal');
+  const girl = CATS.filter(c => c.group === 'girl');
+  tree.appendChild(el('div', 'tree-label', 'Universal — any post'));
+  uni.forEach(c => tree.appendChild(catButton(c, c.items.length)));
+  tree.appendChild(el('div', 'tree-label', 'Girl POV — reels & baddies'));
+  girl.forEach(c => tree.appendChild(catButton(c, c.items.length)));
+  tree.appendChild(el('div', 'tree-label', 'Mine'));
+  const mineBtn = el('button', 'cat-item' + (S.cat === 'mine' ? ' on' : ''));
+  mineBtn.dataset.cat = 'mine';
+  mineBtn.innerHTML = '<span class="lbl">✍️ My Words</span>';
+  mineBtn.appendChild(el('span', 'n', String(U.custom.length)));
+  mineBtn.addEventListener('click', () => { S.cat = 'mine'; S.shown = 60; refreshCatSelection(); renderCards(); setView('library'); });
+  tree.appendChild(mineBtn);
+  buildCatChips();
+}
+function buildCatChips() {
+  const wrap = $id('catChips');
+  wrap.innerHTML = '';
+  const mk = (id, label) => {
+    const c = el('button', 'chip' + (S.cat === id ? ' on' : ''), label);
+    c.dataset.cat = id;
+    c.addEventListener('click', () => { S.cat = id; S.shown = 60; refreshCatSelection(); renderCards(); });
+    wrap.appendChild(c);
+  };
+  mk('all', '🎲 All');
+  CATS.forEach(c => mk(c.id, c.label));
+  mk('mine', '✍️ Mine');
+}
+function buildBottomNav() {
+  const bn = $id('bottomNav');
+  bn.innerHTML = '';
+  const labels = ['Library', 'Studio', 'Stats', 'Words', 'More'];
+  VIEWS.forEach((v, i) => {
+    const b = el('button', 'bn' + (S.view === v.id ? ' on' : ''));
+    b.dataset.view = v.id;
+    b.innerHTML = svg(v.icon, 19) + '<span>' + labels[i] + '</span>';
+    b.addEventListener('click', () => setView(v.id));
+    bn.appendChild(b);
+  });
+}
+
+/* ---------- drawer (mobile) ---------- */
+let drawerScrim = null;
+function openDrawer() {
+  $id('side').classList.add('open');
+  drawerScrim = el('div');
+  drawerScrim.id = 'sideScrim';
+  drawerScrim.addEventListener('click', closeDrawer);
+  document.body.appendChild(drawerScrim);
+}
+function closeDrawer() {
+  $id('side').classList.remove('open');
+  if (drawerScrim) { drawerScrim.remove(); drawerScrim = null; }
+}
+
+/* ---------- library: filter + sort ---------- */
+let shuffleRankMap = null;
+function shuffleRank() {
+  if (!shuffleRankMap) {
+    const idx = ALL.map((x, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp;
+    }
+    shuffleRankMap = new Map();
+    idx.forEach((rank, i) => shuffleRankMap.set(ALL[i].t, rank));
+  }
+  return shuffleRankMap;
+}
+function filteredList() {
+  const q = S.q.trim().toLowerCase();
+  let arr = ALL.filter(x => {
+    if (S.cat !== 'all' && x.cat !== S.cat) return false;
+    if (q && !x.t.toLowerCase().includes(q)) return false;
+    if (S.emojiOnly && !HAS_EMOJI.test(x.t)) return false;
+    if (S.unusedOnly && U.used[x.t]) return false;
+    if (S.favOnly && !isFav(x.t)) return false;
+    if (S.len !== 'any') {
+      const L = x.t.length;
+      if (S.len === 'short' && L > 30) return false;
+      if (S.len === 'med' && (L <= 30 || L >= 50)) return false;
+      if (S.len === 'long' && L < 50) return false;
+    }
+    return true;
+  });
+  if (S.sort === 'short') arr.sort((a, b) => a.t.length - b.t.length);
+  else if (S.sort === 'long') arr.sort((a, b) => b.t.length - a.t.length);
+  else if (S.sort === 'az') arr.sort((a, b) => a.t.localeCompare(b.t));
+  else if (S.sort === 'shuffle') { const r = shuffleRank(); arr.sort((a, b) => (r.get(a.t) || 0) - (r.get(b.t) || 0)); }
+  return arr;
+}
+
+/* ---------- library: cards ---------- */
+function actBtn(iconName, title, fn, opts) {
+  opts = opts || {};
+  const b = el('button', 'act' + (opts.cls ? ' ' + opts.cls : '') + (opts.on ? ' on' : ''));
+  b.title = title;
+  b.innerHTML = svg(iconName, 15) + (opts.label ? '<span class="lblx">' + opts.label + '</span>' : '');
+  b.addEventListener('click', e => { e.stopPropagation(); fn(); });
+  return b;
+}
+function cardEl(t, o) {
+  o = o || {};
+  const d = el('div', 'card-c' + (S.bulk && S.bulkSel.has(t) ? ' sel' : '') + (o.ai ? ' ai-res' : ''));
+  if (o.ai) d.appendChild(el('span', 'ai-flag', 'AI ✦'));
+  if (S.bulk) {
+    const dot = el('span', 'bulkdot');
+    d.appendChild(dot);
+  }
+  const txt = el('div', 'txt');
+  txt.textContent = t;
+  txt.title = S.bulk ? 'Click to select' : 'Click to copy';
+  txt.addEventListener('click', () => {
+    if (S.bulk) {
+      if (S.bulkSel.has(t)) S.bulkSel.delete(t); else S.bulkSel.add(t);
+      d.classList.toggle('sel', S.bulkSel.has(t));
+      updateBulkBar();
+    } else copyComment(t);
+  });
+  d.appendChild(txt);
+  const meta = el('div', 'meta');
+  const cat = TEXT_CAT.get(t);
+  if (cat && !o.ai) meta.appendChild(el('span', 'badge-cat', cat.label));
+  if (!o.ai && !o.noUsed) {
+    const n = U.used[t] || 0;
+    if (n) meta.appendChild(el('span', 'badge-used', 'used ×' + n));
+  }
+  d.appendChild(meta);
+  const acts = el('div', 'acts');
+  acts.appendChild(actBtn('copy', 'Copy', () => copyComment(t), { label: 'Copy', cls: 'wide' }));
+  acts.appendChild(actBtn('star', isFav(t) ? 'Remove from stash' : 'Save to stash', () => {
+    toggleFav(t);
+    if (S.view === 'library') renderCards();
+  }, { cls: 'fav', on: isFav(t) }));
+  if (navigator.share) {
+    acts.appendChild(actBtn('share', 'Share', async () => {
+      try { await navigator.share({ text: t }); }
+      catch (e) { copyComment(t, { silent: true }); toast('Shared… or copied, if the share sheet closed'); }
+    }));
+  }
+  acts.appendChild(actBtn('wand', 'Remix with AI', () => goRemix(t)));
+  d.appendChild(acts);
+  return d;
+}
+function renderCards() {
+  const wrap = $id('cards');
+  wrap.innerHTML = '';
+  const list = filteredList();
+  const show = list.slice(0, S.shown);
+  show.forEach(x => wrap.appendChild(cardEl(x.t)));
+  $id('countInfo').textContent = list.length
+    ? 'SHOWING ' + show.length + ' / ' + list.length
+    : 'NO MATCHES — clear a filter or search';
+  $id('moreBtn').style.display = list.length > S.shown ? '' : 'none';
+  const cat = S.cat === 'all' ? null : (CATMAP.get(S.cat) || MINE_CAT);
+  $id('libSub').textContent = cat
+    ? cat.label + ' — ' + list.length + ' comment' + (list.length === 1 ? '' : 's') + ' · click any card to copy'
+    : ALL.length + ' handcrafted comments — click any card to copy it instantly.';
+}
+
+/* ---------- comment of the day ---------- */
+function cotdText() {
+  const d = new Date();
+  const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  return ALL[seed % ALL.length].t;
+}
+function renderCotd() {
+  const t = cotdText();
+  const d = new Date();
+  $id('cotdTag').textContent = '✦ Comment of the day — ' + d.toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+  $id('cotdQ').textContent = t;
+  $id('cotdCopy').onclick = () => copyComment(t);
+  $id('cotdStar').onclick = () => {
+    toggleFav(t);
+    $id('cotdStar').textContent = isFav(t) ? 'Saved ★' : 'Save';
+  };
+  $id('cotdRemix').onclick = () => goRemix(t);
+}
+
+/* ---------- recently used ---------- */
+function renderRecent() {
+  const wrap = $id('recentWrap');
+  wrap.innerHTML = '';
+  if (!U.recents.length) return;
+  const lbl = el('span', 'count-info', 'RECENTLY USED');
+  lbl.style.flexShrink = '0';
+  lbl.style.alignSelf = 'center';
+  wrap.appendChild(lbl);
+  U.recents.forEach(t => {
+    const c = el('button', 'recent-chip');
+    c.title = 'Click to copy';
+    const s = el('span', null, t);
+    c.appendChild(s);
+    c.addEventListener('click', () => copyComment(t));
+    wrap.appendChild(c);
+  });
+}
+
+/* ---------- bulk mode ---------- */
+function toggleBulk(on) {
+  S.bulk = on == null ? !S.bulk : on;
+  S.bulkSel.clear();
+  document.body.classList.toggle('bulk', S.bulk);
+  $id('bulkBtn').classList.toggle('on', S.bulk);
+  $id('bulkBar').style.display = S.bulk ? 'flex' : 'none';
+  updateBulkBar();
+  renderCards();
+  if (S.bulk) toast('Bulk mode — tap cards to select them');
+}
+function updateBulkBar() {
+  $id('bulkCount').textContent = S.bulkSel.size + ' selected';
+  $id('bulkCopy').disabled = !S.bulkSel.size;
+  $id('bulkStar').disabled = !S.bulkSel.size;
+}
+function bulkCopy() {
+  const items = Array.from(S.bulkSel);
+  copyText(items.join('\n\n')).then(ok => {
+    if (!ok) { toast('Copy blocked — select the text manually'); return; }
+    items.forEach(t => registerUse(t));
+    toast('Copied ' + items.length + ' comments ✦');
+    toggleBulk(false);
+  });
+}
+function bulkStar() {
+  const items = Array.from(S.bulkSel);
+  let added = 0;
+  items.forEach(t => { if (!isFav(t)) { U.favs.unshift(t); added++; } });
+  DB.set('favs', U.favs);
+  toast(added + ' saved to your stash ★');
+  toggleBulk(false);
+}
+
+/* ---------- roulette ---------- */
+let rouletteCur = '';
+function roulettePool() {
+  const f = filteredList();
+  return (f.length ? f : ALL).map(x => x.t);
+}
+function spinRoulette() {
+  const pool = roulettePool();
+  let t = pool[Math.floor(Math.random() * pool.length)];
+  let guard = 0;
+  while (pool.length > 1 && t === rouletteCur && guard++ < 12) t = pool[Math.floor(Math.random() * pool.length)];
+  rouletteCur = t;
+  return t;
+}
+function openRoulette() {
+  const t = spinRoulette();
+  const c = el('div');
+  c.appendChild(el('div', 'm-tag', '✦ Roulette'));
+  c.appendChild(el('h3', null, 'Random comment'));
+  c.appendChild(el('p', 'm-sub', 'Don\'t like it? Spin again (R) or copy it (C).'));
+  const q = el('p', 'quote-big', t);
+  c.appendChild(q);
+  const acts = el('div', 'm-acts');
+  const copy = el('button', 'btn primary', 'Copy');
+  copy.onclick = () => copyComment(rouletteCur);
+  const another = el('button', 'btn', 'Another');
+  another.onclick = () => { q.textContent = spinRoulette(); };
+  const save = el('button', 'btn', isFav(rouletteCur) ? 'Saved ★' : 'Save');
+  save.onclick = () => {
+    toggleFav(rouletteCur);
+    save.textContent = isFav(rouletteCur) ? 'Saved ★' : 'Save';
+  };
+  const remix = el('button', 'btn', 'Remix with AI');
+  remix.onclick = () => { closeModal(); goRemix(rouletteCur); };
+  const done = el('button', 'btn', 'Done');
+  done.onclick = closeModal;
+  acts.append(copy, another, save, remix, done);
+  c.appendChild(acts);
+  openModal(c, e => {
+    const k = e.key.toLowerCase();
+    if (k === 'r') { e.preventDefault(); q.textContent = spinRoulette(); }
+    if (k === 'c') { e.preventDefault(); copyComment(rouletteCur, { silent: true }); toast('Copied — go paste it ✦'); }
+  });
+}
+
+/* ---------- send mode ---------- */
+const SM = { pool: [], idx: 0, sent: 0 };
+function openSendMode() {
+  SM.pool = roulettePool();
+  SM.idx = 0; SM.sent = 0;
+  renderSendModal();
+}
+function renderSendModal() {
+  const t = SM.pool[SM.idx];
+  const c = el('div');
+  c.appendChild(el('div', 'm-tag', '✦ Send Mode'));
+  c.appendChild(el('h3', null, 'Work through your comments'));
+  c.appendChild(el('p', 'm-sub', 'Copy, go paste it on Instagram, come back — it remembers your place.'));
+  c.appendChild(el('div', 'quote-count', (SM.idx + 1) + ' / ' + SM.pool.length + '  ·  ' + SM.sent + ' sent'));
+  const q = el('p', 'quote-big', t);
+  c.appendChild(q);
+  const acts = el('div', 'm-acts');
+  const prev = el('button', 'btn', '← Back');
+  prev.disabled = SM.idx === 0;
+  prev.onclick = () => { if (SM.idx > 0) { SM.idx--; renderSendModal(); } };
+  const nextB = el('button', 'btn primary', 'Copy & next');
+  nextB.onclick = async () => {
+    const ok = await copyText(t);
+    if (ok) { registerUse(t); SM.sent++; }
+    SM.idx = Math.min(SM.idx + 1, SM.pool.length - 1);
+    renderSendModal();
+  };
+  const skip = el('button', 'btn', 'Skip');
+  skip.onclick = () => { SM.idx = Math.min(SM.idx + 1, SM.pool.length - 1); renderSendModal(); };
+  const done = el('button', 'btn', 'Done');
+  done.onclick = () => { if (SM.sent) toast(SM.sent + ' comments sent today ✦'); closeModal(); };
+  acts.append(prev, nextB, skip, done);
+  c.appendChild(acts);
+  openModal(c, e => {
+    const k = e.key.toLowerCase();
+    if (k === 'c' || e.key === 'Enter') { e.preventDefault(); nextB.click(); }
+    if (k === 's') { e.preventDefault(); skip.click(); }
+  });
+}
+
+/* ---------- search ---------- */
+function bindSearch() {
+  const inp = $id('globalSearch');
+  inp.addEventListener('input', () => {
+    S.q = inp.value; S.shown = 60; shuffleRankMap = null;
+    $id('searchClear').style.display = inp.value ? '' : 'none';
+    if (S.view !== 'library') setView('library');
+    renderCards();
+  });
+  $id('searchClear').addEventListener('click', () => {
+    inp.value = ''; S.q = ''; $id('searchClear').style.display = 'none';
+    inp.focus(); renderCards();
+  });
+}
+
+/* ---------- keyboard shortcuts ---------- */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (modalState.open) { closeModal(); return; }
+    closeDrawer();
+    return;
+  }
+  if (modalState.onKey) { modalState.onKey(e); return; }
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === '/') { e.preventDefault(); $id('globalSearch').focus(); $id('globalSearch').select(); return; }
+  if (e.key === '?') { openHelp(); return; }
+  const k = e.key.toLowerCase();
+  if (k === 'r') { e.preventDefault(); openRoulette(); }
+  else if (k === 't') toggleTheme();
+  else if (['1', '2', '3', '4', '5'].includes(e.key)) setView(VIEWS[+e.key - 1].id);
+});
+
+
+/* ================================================================
+   AURUM — AI Studio: Gemini + OpenRouter, 15 styles, remix, history
+   ================================================================ */
+
+const AI_CFG = {
+  gemini: {
+    name: 'Gemini',
+    models: ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-lite-latest'],
+    def: 'gemini-flash-latest',
+    keyUrl: 'https://aistudio.google.com/apikey'
+  },
+  openrouter: {
+    name: 'OpenRouter',
+    models: ['meta-llama/llama-3.3-70b-instruct:free', 'deepseek/deepseek-chat-v3-0324:free', 'google/gemini-2.0-flash-exp:free', 'mistralai/mistral-small-3.2-24b-instruct:free', 'qwen/qwen3-8b:free'],
+    def: 'meta-llama/llama-3.3-70b-instruct:free',
+    keyUrl: 'https://openrouter.ai/keys'
+  }
+};
+const STYLE_GUIDES = {
+  funny: 'laugh-out-loud funny with an unexpected punchline',
+  sarcastic: 'playfully sarcastic and cheeky, teasing but never mean',
+  classy: 'an elegant, tasteful compliment with at most one emoji',
+  cheesy: 'a cheesy pun or wordplay, so bad it loops back to good',
+  hype: 'high-energy hype, caps allowed, fire emojis welcome',
+  witty: 'a smart one-liner that proves you got the joke',
+  cute: 'soft, adorable and wholesome',
+  deadpan: 'dry humor, very short flat delivery, minimal or no emoji',
+  genz: 'current gen-z slang (ate, it\'s giving, W, no crumbs, rent free), lowercase',
+  poetic: 'one poetic, dreamy, aesthetic line',
+  relatable: 'relatable and self-deprecating, "this is literally me" energy',
+  chaotic: 'funny chaotic energy, unhinged but harmless',
+  girl_savage: 'girl POV: playfully "jealous" of her, calling her out for being too pretty',
+  girl_hype: 'girl POV: classy bestie hyping her up, girls-support-girls energy',
+  mixed: 'vary the styles across the comments: some funny, some sarcastic, some short and dry'
+};
+const POST_TYPES = {
+  any: 'a general Instagram post',
+  reel: 'a reel / video (short, loopable, has music and movement)',
+  photo: 'a photo / selfie (looks, outfit, setting are the stars)',
+  meme: 'a meme or funny post (the joke is the star)',
+  brand: 'a brand / product post (sell it without selling it)',
+  travel: 'a travel / aesthetic / lifestyle post'
+};
+const VOICES = {
+  girl: 'a fun, confident girl running a model/aesthetic account',
+  uni: 'a casual, funny person who comments on all kinds of posts'
+};
+const EX_SAMPLES = {
+  beach: 'sunset beach reel, slow-mo hair flip, lo-fi music, caption: "another day in paradise"',
+  selfie: 'golden-hour selfie, new outfit, soft glam, caption: "felt cute, might delete later"',
+  meme: 'meme about doomscrolling at 3am, top comments say "this is so me"',
+  brand: 'summer dress drop campaign, pastel studio shots, caption: "the wait is over"',
+  gym: 'gym reel, heavy lift PR, grime music, caption: "no days off"'
+};
+
+let aiProv = DB.get('prov', 'gemini');
+let lastResults = [];
+
+function aiKey() { return DB.get('key_' + aiProv, ''); }
+function aiModel() { return DB.get('model_' + aiProv, AI_CFG[aiProv].def); }
+
+function fillModels() {
+  const p = AI_CFG[aiProv];
+  const dl = $id('modelList');
+  dl.innerHTML = '';
+  p.models.forEach(m => { const o = document.createElement('option'); o.value = m; dl.appendChild(o); });
+  $id('modelInp').value = aiModel();
+  $id('keyInp').value = aiKey();
+  const help = document.querySelector('#view-studio details.hist a');
+  if (help) help.href = p.keyUrl;
+}
+function bindStudio() {
+  document.querySelectorAll('#provSeg .seg-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.prov === aiProv);
+    b.addEventListener('click', () => {
+      aiProv = b.dataset.prov;
+      DB.set('prov', aiProv);
+      document.querySelectorAll('#provSeg .seg-btn').forEach(x => x.classList.toggle('on', x === b));
+      fillModels();
+    });
+  });
+  $id('modelInp').addEventListener('change', () => DB.set('model_' + aiProv, $id('modelInp').value.trim()));
+  $id('keyInp').addEventListener('change', () => DB.set('key_' + aiProv, $id('keyInp').value.trim()));
+  $id('keyEye').innerHTML = svg('eye', 16);
+  $id('keyEye').addEventListener('click', () => {
+    const i = $id('keyInp');
+    const show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    $id('keyEye').innerHTML = svg(show ? 'eyeOff' : 'eye', 16);
+  });
+  $id('voiceSel').value = DB.get('voice', 'girl');
+  $id('voiceSel').addEventListener('change', () => DB.set('voice', $id('voiceSel').value));
+  $id('styleSel').value = DB.get('style', 'mixed');
+  $id('styleSel').addEventListener('change', () => DB.set('style', $id('styleSel').value));
+  $id('postSel').value = DB.get('post', 'any');
+  $id('postSel').addEventListener('change', () => DB.set('post', $id('postSel').value));
+  $id('countSel').value = DB.get('count', '5');
+  $id('countSel').addEventListener('change', () => DB.set('count', $id('countSel').value));
+  const slider = $id('creatSlider');
+  const setCreatLbl = () => {
+    const v = +slider.value;
+    $id('creatVal').textContent = v < 85 ? 'safe' : v < 105 ? 'balanced' : v < 125 ? 'spicy' : 'unhinged';
+  };
+  slider.addEventListener('input', setCreatLbl);
+  setCreatLbl();
+  document.querySelectorAll('#exChips .ex-chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      $id('ctxTxt').value = EX_SAMPLES[ch.dataset.ex];
+      const map = { beach: 'travel', selfie: 'photo', meme: 'meme', brand: 'brand', gym: 'reel' };
+      $id('postSel').value = map[ch.dataset.ex];
+      toast('Example context filled ✦');
+    });
+  });
+  $id('genBtn').addEventListener('click', generate);
+  $id('aiRegen').addEventListener('click', generate);
+  $id('aiStarAll').addEventListener('click', () => {
+    let n = 0;
+    lastResults.forEach(t => { if (!isFav(t)) { U.favs.unshift(t); n++; } });
+    DB.set('favs', U.favs);
+    toast(n + ' saved to your stash ★');
+  });
+  $id('histClear') && $id('histClear').addEventListener('click', () => {
+    DB.set('aihist', []);
+    renderHistory();
+    toast('AI history cleared');
+  });
+  fillModels();
+  renderHistory();
+}
+
+/* ---------- prompt ---------- */
+function buildPrompt() {
+  const n = +$id('countSel').value;
+  const ctx = $id('ctxTxt').value.trim();
+  const ref = $id('refTxt').value.trim();
+  const extra = $id('extraInp').value.trim();
+  const temp = +$id('creatSlider').value / 100;
+  let p = 'Write exactly ' + n + ' different Instagram comments for me to post as a comment under this post.\n\n';
+  p += 'POST TYPE: ' + POST_TYPES[$id('postSel').value] + '\n';
+  p += 'POST CONTEXT:\n' + ctx + '\n\n';
+  if (ref) p += 'VIBE REFERENCE (match this exact energy and humor style):\n' + ref + '\n\n';
+  p += 'WHO IS COMMENTING: ' + VOICES[$id('voiceSel').value] + '\n';
+  p += 'STYLE: ' + (STYLE_GUIDES[$id('styleSel').value] || STYLE_GUIDES.mixed) + '\n';
+  if (extra) p += 'EXTRA NOTES FROM ME: ' + extra + '\n';
+  p += 'CREATIVITY: ' + temp + ' (0.7 = safe, 1.0 = balanced, 1.4 = unhinged)\n\n';
+  p += 'HARD RULES:\n' +
+    '- Each comment must be SHORT: under 20 words, punchy, typed like a real person in 5 seconds\n' +
+    '- Use 0-2 emojis max per comment (none is fine if it is funnier)\n' +
+    '- Every comment must fit THIS specific post — use details from the context\n' +
+    '- Confident, witty, funny; never cringe, never generic (banned: "nice pic", "great post", "awesome")\n' +
+    '- No hashtags, no @mentions, no quotation marks around comments\n' +
+    '- Output ONLY the comments, one per line, no numbers, no intro, no outro';
+  return p;
+}
+
+/* ---------- api ---------- */
+function apiErr(status, data) {
+  const m = (data && data.error && (data.error.message || data.error)) || '';
+  if (status === 400 && /api key/i.test(String(m))) return new Error('API key looks wrong — check it for ' + AI_CFG[aiProv].name + '.');
+  if (status === 401 || status === 403) return new Error('API key looks wrong or has no access — check the key for ' + AI_CFG[aiProv].name + '.');
+  if (status === 404) return new Error('Model not found — try another model name in the Model box.');
+  if (status === 429) return new Error('Free quota hit — wait a minute or switch model.');
+  if (status === 402) return new Error('This model needs credits — pick one ending in ":free".');
+  return new Error('API error ' + status + (m ? ': ' + m : ''));
+}
+async function callGemini(prompt, key, model, temp) {
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+    encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { temperature: temp, maxOutputTokens: 1400 }
+    })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw apiErr(res.status, data);
+  const c = data.candidates && data.candidates[0];
+  const txt = c && c.content && c.content.parts ? c.content.parts.map(p => p.text || '').join('') : '';
+  if (!txt) throw new Error('Empty response — try again or switch model.');
+  return txt;
+}
+async function callOpenRouter(prompt, key, model, temp) {
+  const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + key,
+      'Content-Type': 'application/json',
+      'X-Title': 'AURUM Comment Studio'
+    },
+    body: JSON.stringify({
+      model: model,
+      temperature: temp,
+      messages: [
+        { role: 'system', content: 'You write short, funny, punchy Instagram comments. Follow the user\'s rules exactly. Output only the comments, one per line.' },
+        { role: 'user', content: prompt }
+      ]
+    })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw apiErr(res.status, data);
+  const m = data.choices && data.choices[0] && data.choices[0].message;
+  if (!m || !m.content) throw new Error('Empty response — try again or switch model.');
+  return m.content;
+}
+
+/* ---------- parse ---------- */
+function parseAI(txt, n) {
+  const out = [], seen = new Set();
+  txt.split(/\r?\n/).forEach(raw => {
+    let l = raw.trim();
+    if (!l || /^```/.test(l)) return;
+    l = l.replace(/^\s*(?:\d+[.)]|[-*•]|[-–—])\s*/, '');
+    l = l.replace(/^["“”']+|["“”']+$/g, '').trim();
+    if (/^(here (are|you)|sure|okay|of course|below|based on)/i.test(l)) return;
+    if (l.length < 3 || l.length > 220 || /https?:\/\//.test(l)) return;
+    const k = l.toLowerCase();
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push(l);
+  });
+  return out.slice(0, n);
+}
+
+/* ---------- generate ---------- */
+function setAIStatus(msg, cls, spin) {
+  const s = $id('aiStatus');
+  s.className = 'status-line' + (cls ? ' ' + cls : '');
+  s.innerHTML = '';
+  if (spin) s.appendChild(el('span', 'spin'));
+  if (msg) s.appendChild(document.createTextNode(msg));
+}
+async function generate() {
+  const key = $id('keyInp').value.trim();
+  const model = $id('modelInp').value.trim();
+  const ctx = $id('ctxTxt').value.trim();
+  const temp = +$id('creatSlider').value / 100;
+  const n = +$id('countSel').value;
+  if (ctx.length < 10) { setAIStatus('⚠️ Paste a bit of context first (caption or what the post is about).', 'err'); $id('ctxTxt').focus(); return; }
+  if (!key) { setAIStatus('⚠️ Paste your free API key first — it stays only in this browser.', 'err'); $id('keyInp').focus(); return; }
+  if (!model) { setAIStatus('⚠️ Pick a model name.', 'err'); $id('modelInp').focus(); return; }
+  DB.set('key_' + aiProv, key); DB.set('model_' + aiProv, model);
+
+  const btn = $id('genBtn');
+  btn.disabled = true;
+  setAIStatus('Cooking with ' + AI_CFG[aiProv].name + '…', '', true);
+  try {
+    const prompt = buildPrompt();
+    const txt = aiProv === 'gemini'
+      ? await callGemini(prompt, key, model, temp)
+      : await callOpenRouter(prompt, key, model, temp);
+    const list = parseAI(txt, n);
+    if (!list.length) throw new Error('Nothing usable came back — tap Generate again.');
+    lastResults = list;
+    renderAIResults();
+    pushHistory(list);
+    setAIStatus('✅ ' + list.length + ' fresh comments — star the keepers.', 'ok');
+  } catch (err) {
+    const hint = (err && err.message && /fetch|network|load/i.test(err.message))
+      ? 'Could not reach the API — check your internet. The 800-comment Library still works offline.'
+      : (err && err.message) || 'Something went wrong.';
+    setAIStatus('❌ ' + hint, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+function renderAIResults() {
+  const wrap = $id('aiResults');
+  wrap.innerHTML = '';
+  lastResults.forEach(t => wrap.appendChild(cardEl(t, { ai: true })));
+  $id('aiResLabel').style.display = lastResults.length ? '' : 'none';
+  $id('aiActionsRow').style.display = lastResults.length ? 'flex' : 'none';
+}
+
+/* ---------- history ---------- */
+function pushHistory(items) {
+  const h = DB.get('aihist', []);
+  h.unshift({
+    ts: Date.now(),
+    prov: AI_CFG[aiProv].name,
+    style: $id('styleSel').selectedOptions[0].textContent,
+    items: items
+  });
+  DB.set('aihist', h.slice(0, 10));
+  renderHistory();
+}
+function renderHistory() {
+  const wrap = $id('historyWrap');
+  const h = DB.get('aihist', []);
+  wrap.innerHTML = '';
+  $id('histLabel').style.display = h.length ? '' : 'none';
+  if ($id('histClear')) $id('histClear').style.display = h.length ? '' : 'none';
+  h.forEach(batch => {
+    const d = el('details', 'hist');
+    const sum = el('summary');
+    const when = new Date(batch.ts).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    sum.appendChild(document.createTextNode(batch.style + ' · ' + batch.items.length + ' comments '));
+    const w = el('span', 'when', '— ' + when + ' · ' + batch.prov);
+    sum.appendChild(w);
+    const chev = el('span', 'chev');
+    chev.innerHTML = svg('chevR', 14);
+    sum.appendChild(chev);
+    d.appendChild(sum);
+    const body = el('div', 'hist-body');
+    batch.items.forEach(t => body.appendChild(cardEl(t)));
+    d.appendChild(body);
+    wrap.appendChild(d);
+  });
+}
+
+/* ---------- remix ---------- */
+function goRemix(t) {
+  setView('studio');
+  $id('refTxt').value = t;
+  if (!$id('ctxTxt').value.trim()) $id('ctxTxt').focus();
+  toast('Vibe reference set — now paste the post context ✦');
+}
+
+/* ---------- test connection ---------- */
+function bindTest() {
+  $id('testBtn').addEventListener('click', async () => {
+    const key = $id('keyInp').value.trim();
+    const model = $id('modelInp').value.trim();
+    const st = $id('testStatus');
+    if (!key) { st.className = 'status-line err'; st.textContent = 'Paste a key first.'; return; }
+    if (!model) { st.className = 'status-line err'; st.textContent = 'Pick a model first.'; return; }
+    DB.set('key_' + aiProv, key); DB.set('model_' + aiProv, model);
+    st.className = 'status-line';
+    st.innerHTML = '';
+    const sp = el('span', 'spin');
+    st.appendChild(sp);
+    st.appendChild(document.createTextNode('Testing…'));
+    try {
+      const t0 = performance.now();
+      if (aiProv === 'gemini') await callGemini('Reply with the single word: OK', key, model, 0);
+      else await callOpenRouter('Reply with the single word: OK', key, model, 0);
+      const ms = Math.round(performance.now() - t0);
+      st.className = 'status-line ok';
+      st.textContent = '✓ Key works — ' + ms + 'ms';
+    } catch (err) {
+      st.className = 'status-line err';
+      st.textContent = '✗ ' + ((err && err.message) || 'Failed');
+    }
+  });
+}
+
+
+/* ================================================================
+   AURUM — insights, my words, backup, settings, confetti, help,
+   onboarding, init
+   ================================================================ */
+
+/* ---------- confetti ---------- */
+let confettiRAF = null;
+function fireConfetti() {
+  const cv = $id('confetti');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const colors = ['#d8a94e', '#f0d193', '#e2799f', '#ebe7dc', '#6fce93'];
+  const parts = [];
+  for (let i = 0; i < 130; i++) {
+    parts.push({
+      x: Math.random() * innerWidth,
+      y: innerHeight * 0.18 + Math.random() * innerHeight * 0.25,
+      vx: (Math.random() - .5) * 8,
+      vy: -(Math.random() * 10 + 3),
+      g: .22 + Math.random() * .14,
+      s: 4 + Math.random() * 6,
+      r: Math.random() * Math.PI,
+      vr: (Math.random() - .5) * .3,
+      c: colors[i % colors.length]
+    });
+  }
+  const t0 = performance.now();
+  cancelAnimationFrame(confettiRAF);
+  (function tick() {
+    const t = performance.now() - t0;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts.forEach(p => {
+      p.x += p.vx; p.vy += p.g; p.y += p.vy; p.r += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.globalAlpha = Math.max(0, 1 - t / 2300);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .62);
+      ctx.restore();
+    });
+    if (t < 2300) confettiRAF = requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, innerWidth, innerHeight);
+  })();
+}
+function maybeCelebrate() {
+  const total = Object.values(U.days).reduce((a, b) => a + b, 0);
+  if (total > 0 && total % 50 === 0) {
+    fireConfetti();
+    toast('🎉 ' + total + ' comments copied — you absolute legend');
+    return;
+  }
+  const goal = +U.settings.goal || 20;
+  const today = U.days[todayKey()] || 0;
+  const flag = 'goaldone_' + todayKey();
+  if (goal > 0 && today >= goal && !DB.get(flag, false)) {
+    DB.set(flag, true);
+    fireConfetti();
+    toast('🎉 Daily goal reached — ' + goal + ' copies today!');
+  }
+}
+
+/* ---------- sound ---------- */
+let audioCtx = null;
+function blip() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(880, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(1420, audioCtx.currentTime + .07);
+    g.gain.setValueAtTime(.05, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + .12);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + .13);
+  } catch (e) {}
+}
+
+/* ---------- insights ---------- */
+function calcStreak() {
+  let n = 0;
+  const d = new Date();
+  for (;;) {
+    const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if ((U.days[k] || 0) > 0) { n++; d.setDate(d.getDate() - 1); } else break;
+  }
+  return n;
+}
+function usedByCat() {
+  const m = new Map();
+  Object.entries(U.used).forEach(([t, n]) => {
+    const cat = TEXT_CAT.get(t);
+    const label = cat ? cat.label : '✍️ Mine';
+    m.set(label, (m.get(label) || 0) + n);
+  });
+  return Array.from(m.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+}
+function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function prepCanvas(cv) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const r = cv.getBoundingClientRect();
+  if (!r.width) return null;
+  cv.width = r.width * dpr; cv.height = r.height * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: r.width, h: r.height };
+}
+function drawCatChart() {
+  const p = prepCanvas($id('catChart'));
+  if (!p) return;
+  const { ctx, w, h } = p;
+  const data = usedByCat();
+  const gold = cssVar('--gold'), line = cssVar('--line2'), muted = cssVar('--muted'), faint = cssVar('--faint');
+  ctx.clearRect(0, 0, w, h);
+  if (!data.length) {
+    ctx.fillStyle = faint;
+    ctx.font = 'italic 13px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('No copies yet — your categories will bloom here ✦', w / 2, h / 2);
+    return;
+  }
+  const padT = 6, rowH = (h - padT) / data.length;
+  const valW = 34;
+  ctx.font = '11px -apple-system, "Segoe UI", sans-serif';
+  let labelW = 0;
+  data.forEach(([label]) => { labelW = Math.max(labelW, ctx.measureText(label).width); });
+  labelW = Math.min(labelW + 6, w * .38);
+  const maxV = Math.max.apply(null, data.map(x => x[1]));
+  data.forEach(([label, v], i) => {
+    const y = padT + i * rowH;
+    const barW = Math.max(4, (w - labelW - valW - 8) * (v / maxV));
+    ctx.fillStyle = muted;
+    ctx.textAlign = 'left';
+    let lab = label;
+    while (ctx.measureText(lab).width > labelW - 4 && lab.length > 2) lab = lab.slice(0, -2);
+    ctx.fillText(lab, 0, y + rowH / 2 + 4);
+    ctx.fillStyle = line;
+    ctx.fillRect(labelW, y + rowH / 2 - 1, w - labelW - valW - 8, 2);
+    ctx.fillStyle = gold;
+    try { ctx.beginPath(); ctx.roundRect(labelW, y + rowH / 2 - 4, barW, 8, 4); ctx.fill(); }
+    catch (e) { ctx.fillRect(labelW, y + rowH / 2 - 4, barW, 8); }
+    ctx.fillStyle = gold;
+    ctx.textAlign = 'right';
+    ctx.fillText(String(v), w, y + rowH / 2 + 4);
+  });
+}
+function drawDayChart() {
+  const p = prepCanvas($id('dayChart'));
+  if (!p) return;
+  const { ctx, w, h } = p;
+  const gold = cssVar('--gold'), faint = cssVar('--faint'), line = cssVar('--line');
+  ctx.clearRect(0, 0, w, h);
+  const days = [];
+  const d = new Date();
+  for (let i = 13; i >= 0; i--) {
+    const dd = new Date(d);
+    dd.setDate(dd.getDate() - i);
+    const k = dd.getFullYear() + '-' + String(dd.getMonth() + 1).padStart(2, '0') + '-' + String(dd.getDate()).padStart(2, '0');
+    days.push({ label: ['S', 'M', 'T', 'W', 'T', 'F', 'S'][dd.getDay()], n: U.days[k] || 0, today: i === 0 });
+  }
+  const maxV = Math.max(1, Math.max.apply(null, days.map(x => x.n)));
+  const padB = 20, padT = 14;
+  const gap = 6;
+  const barW = (w - gap * (days.length - 1)) / days.length;
+  ctx.font = '10px -apple-system, "Segoe UI", sans-serif';
+  ctx.textAlign = 'center';
+  days.forEach((day, i) => {
+    const x = i * (barW + gap);
+    const bh = day.n ? Math.max(4, (h - padB - padT) * (day.n / maxV)) : 0;
+    const y = h - padB - bh;
+    ctx.fillStyle = line;
+    if (!day.n) ctx.fillRect(x, h - padB - 3, barW, 3);
+    else {
+      ctx.fillStyle = day.today ? cssVar('--gold-2') || gold : gold;
+      try { ctx.beginPath(); ctx.roundRect(x, y, barW, bh, 3); ctx.fill(); }
+      catch (e) { ctx.fillRect(x, y, barW, bh); }
+      ctx.fillStyle = faint;
+      ctx.fillText(String(day.n), x + barW / 2, y - 4);
+    }
+    ctx.fillStyle = day.today ? gold : faint;
+    ctx.fillText(day.today ? 'today' : day.label, x + barW / 2, h - 6);
+  });
+}
+function renderTopList() {
+  const wrap = $id('topList');
+  wrap.innerHTML = '';
+  const list = Object.entries(U.used).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  if (!list.length) {
+    wrap.appendChild(el('div', 'mw-empty', 'No copies yet — your greatest hits will show up here.'));
+    return;
+  }
+  list.forEach(([t, n], i) => {
+    const row = el('div', 'ti');
+    row.title = 'Click to copy';
+    row.style.cursor = 'pointer';
+    row.appendChild(el('span', 'rank', String(i + 1)));
+    row.appendChild(el('span', 't', t));
+    row.appendChild(el('span', 'n', '×' + n));
+    row.addEventListener('click', () => copyComment(t));
+    wrap.appendChild(row);
+  });
+}
+function renderInsights() {
+  const total = Object.values(U.days).reduce((a, b) => a + b, 0);
+  const today = U.days[todayKey()] || 0;
+  const goal = +U.settings.goal || 20;
+  $id('insTotal').textContent = total;
+  $id('insTotalD').textContent = total ? 'all time' : 'start copying ✦';
+  $id('insUnique').textContent = Object.keys(U.used).length;
+  $id('insFavs').textContent = U.favs.length;
+  $id('insCustom').textContent = U.custom.length;
+  $id('insStreak').childNodes[0].textContent = String(calcStreak());
+  $id('insToday').textContent = today;
+  $id('insTodayD').textContent = 'of ' + goal + ' goal';
+  $id('goalLabel').textContent = 'Daily goal — ' + goal + ' copies';
+  $id('goalHint').textContent = today + ' / ' + goal;
+  $id('goalBarFill').style.width = Math.min(100, (today / goal) * 100) + '%';
+  drawCatChart();
+  drawDayChart();
+  renderTopList();
+}
+
+/* ---------- my words ---------- */
+function rebuildAllAndMap() {
+  rebuildAll();
+  TEXT_CAT.clear();
+  CATS.forEach(c => c.items.forEach(t => TEXT_CAT.set(t, c)));
+  U.custom.forEach(t => TEXT_CAT.set(t, MINE_CAT));
+}
+function renderMyWords() {
+  const wrap = $id('mwList');
+  wrap.innerHTML = '';
+  $id('mwCount').textContent = U.custom.length ? U.custom.length + ' comments' : '';
+  if (!U.custom.length) {
+    wrap.appendChild(el('div', 'mw-empty', 'Nothing here yet — add your own lines above, or import a whole list.'));
+    return;
+  }
+  U.custom.forEach((t, i) => {
+    const row = el('div', 'mw-row');
+    const span = el('span', 't', t);
+    span.title = 'Click to copy';
+    span.style.cursor = 'pointer';
+    span.addEventListener('click', () => copyComment(t));
+    row.appendChild(span);
+    const edit = el('button', 'icon-btn');
+    edit.style.width = '30px'; edit.style.height = '30px';
+    edit.innerHTML = svg('pen', 14);
+    edit.title = 'Edit';
+    edit.addEventListener('click', () => editWord(i));
+    const del = el('button', 'icon-btn');
+    del.style.width = '30px'; del.style.height = '30px';
+    del.innerHTML = svg('trash', 14);
+    del.title = 'Delete';
+    del.addEventListener('click', () => deleteWord(i));
+    row.append(edit, del);
+    wrap.appendChild(row);
+  });
+}
+function editWord(i) {
+  const wrap = $id('mwList');
+  renderMyWords();
+  const rows = wrap.querySelectorAll('.mw-row');
+  const row = rows[i];
+  if (!row) return;
+  row.innerHTML = '';
+  const inp = el('input');
+  inp.type = 'text';
+  inp.value = U.custom[i];
+  const save = el('button', 'btn sm primary', 'Save');
+  const cancel = el('button', 'btn sm', 'Cancel');
+  const commit = () => {
+    const v = inp.value.trim();
+    if (v && !U.custom.some((x, j) => j !== i && x.toLowerCase() === v.toLowerCase())) {
+      U.custom[i] = v;
+      saveCustom();
+      toast('Saved ✦');
+    } else renderMyWords();
+  };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') commit(); if (e.key === 'Escape') renderMyWords(); });
+  save.addEventListener('click', commit);
+  cancel.addEventListener('click', renderMyWords);
+  row.appendChild(inp);
+  row.append(save, cancel);
+  inp.focus();
+}
+function deleteWord(i) {
+  const t = U.custom[i];
+  U.custom.splice(i, 1);
+  saveCustom();
+  toast('Deleted', { label: 'Undo', fn: () => { U.custom.splice(Math.min(i, U.custom.length), 0, t); saveCustom(); } });
+}
+function saveCustom() {
+  DB.set('custom', U.custom);
+  rebuildAllAndMap();
+  buildCatTree();
+  renderCards();
+  renderMyWords();
+  renderCotd();
+}
+function addWords(text, silentToast) {
+  const lines = text.split(/\r?\n/).map(s => s.trim()).filter(s => s.length > 1 && s.length < 220);
+  let added = 0;
+  lines.forEach(l => {
+    if (!U.custom.some(x => x.toLowerCase() === l.toLowerCase())) { U.custom.push(l); added++; }
+  });
+  if (added) { saveCustom(); }
+  if (!silentToast) toast(added ? 'Added ' + added + ' comment' + (added > 1 ? 's' : '') + ' ✦' : 'Nothing new to add');
+  return added;
+}
+
+/* ---------- backup / export ---------- */
+function downloadFile(name, content, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type: type || 'text/plain;charset=utf-8' }));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+}
+function exportTxt() {
+  const lines = ['AURUM ✦ INSTAGRAM COMMENT LIBRARY', '800 handcrafted comments + your words + favorites', '='.repeat(56), ''];
+  let n = 0;
+  CATS.forEach(c => {
+    lines.push('[' + c.label + ' — ' + c.items.length + ']');
+    lines.push('-'.repeat(40));
+    c.items.forEach(t => { n++; lines.push(n + '. ' + t); });
+    lines.push('');
+  });
+  if (U.custom.length) {
+    lines.push('[✍️ My Words — ' + U.custom.length + ']');
+    lines.push('-'.repeat(40));
+    U.custom.forEach(t => { n++; lines.push(n + '. ' + t); });
+    lines.push('');
+  }
+  if (U.favs.length) {
+    lines.push('[★ Favorites — ' + U.favs.length + ']');
+    lines.push('-'.repeat(40));
+    U.favs.forEach(t => { n++; lines.push(n + '. ' + t); });
+  }
+  downloadFile('aurum-comments-' + todayKey() + '.txt', lines.join('\n'));
+  toast('Library exported — ' + n + ' comments ✦');
+}
+function importBackup(obj) {
+  if (!obj || typeof obj !== 'object') { toast('That file doesn\'t look like an AURUM backup'); return; }
+  let f = 0, w = 0;
+  (Array.isArray(obj.favs) ? obj.favs : []).forEach(t => { if (typeof t === 'string' && !U.favs.includes(t)) { U.favs.push(t); f++; } });
+  (Array.isArray(obj.custom) ? obj.custom : []).forEach(t => { if (typeof t === 'string' && !U.custom.some(x => x.toLowerCase() === t.toLowerCase())) { U.custom.push(t); w++; } });
+  if (obj.used && typeof obj.used === 'object') Object.entries(obj.used).forEach(([k, v]) => { U.used[k] = Math.max(U.used[k] || 0, +v || 0); });
+  if (obj.days && typeof obj.days === 'object') Object.entries(obj.days).forEach(([k, v]) => { U.days[k] = Math.max(U.days[k] || 0, +v || 0); });
+  saveU();
+  rebuildAllAndMap();
+  buildCatTree();
+  renderCards();
+  renderMyWords();
+  toast('Backup restored — +' + f + ' favorites, +' + w + ' words ✦');
+}
+function bindMyWords() {
+  $id('mwAddBtn').addEventListener('click', () => { addWords($id('mwAdd').value); $id('mwAdd').value = ''; });
+  $id('mwImportBtn').addEventListener('click', () => { addWords($id('mwPaste').value); $id('mwPaste').value = ''; });
+  $id('expJson').addEventListener('click', () => {
+    downloadFile('aurum-backup-' + todayKey() + '.json',
+      JSON.stringify({ app: 'AURUM', v: 2, exportedAt: new Date().toISOString(), favs: U.favs, custom: U.custom, used: U.used, days: U.days, recents: U.recents }, null, 1),
+      'application/json');
+    toast('Backup downloaded ✦');
+  });
+  $id('expTxt').addEventListener('click', exportTxt);
+  $id('impJson').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { try { importBackup(JSON.parse(String(r.result))); } catch (err) { toast('Could not read that backup file'); } };
+    r.readAsText(file);
+    e.target.value = '';
+  });
+}
+
+/* ---------- settings ---------- */
+function bindSettings() {
+  $id('setTheme').value = U.settings.theme;
+  $id('setDensity').value = U.settings.density;
+  $id('setGoal').value = String(U.settings.goal);
+  $id('setSound').value = U.settings.sound;
+  $id('setHaptics').value = U.settings.haptics;
+  $id('setTheme').addEventListener('change', e => { U.settings.theme = e.target.value; DB.set('settings', U.settings); applyTheme(); });
+  $id('setDensity').addEventListener('change', e => {
+    U.settings.density = e.target.value; DB.set('settings', U.settings);
+    document.body.classList.toggle('compact', U.settings.density === 'compact');
+    $id('densityBtn').classList.toggle('on', U.settings.density === 'compact');
+  });
+  $id('setGoal').addEventListener('change', e => { U.settings.goal = +e.target.value; DB.set('settings', U.settings); });
+  $id('setSound').addEventListener('change', e => { U.settings.sound = e.target.value; DB.set('settings', U.settings); if (e.target.value === 'on') blip(); });
+  $id('setHaptics').addEventListener('change', e => { U.settings.haptics = e.target.value; DB.set('settings', U.settings); });
+  $id('clearUsage').addEventListener('click', () => {
+    confirmModal('Clear usage data?', 'Copy counts, streak, recents and charts reset. Favorites and your words stay.', 'Clear', () => {
+      U.used = {}; U.days = {}; U.recents = [];
+      saveU();
+      renderRecent(); renderCards(); renderInsights(); renderMyWords();
+      toast('Usage data cleared');
+    });
+  });
+  $id('resetData').addEventListener('click', () => {
+    confirmModal('Reset everything?', 'Favorites, your words, stats and settings — all gone. This can\'t be undone.', 'Reset all', () => {
+      Object.keys(localStorage).filter(k => k.indexOf('aurum_') === 0).forEach(k => localStorage.removeItem(k));
+      location.reload();
+    });
+  });
+}
+function confirmModal(title, msg, btnLabel, fn) {
+  const c = el('div');
+  c.appendChild(el('div', 'm-tag', '✦ AURUM'));
+  c.appendChild(el('h3', null, title));
+  c.appendChild(el('p', 'm-sub', msg));
+  const acts = el('div', 'm-acts');
+  const yes = el('button', 'btn danger', btnLabel);
+  yes.onclick = () => { closeModal(); fn(); };
+  const no = el('button', 'btn', 'Cancel');
+  no.onclick = closeModal;
+  acts.append(yes, no);
+  c.appendChild(acts);
+  openModal(c);
+}
+
+/* ---------- help & welcome ---------- */
+const FEATURES = [
+  '800 handcrafted comments, 23 categories',
+  'Universal + Girl POV collections',
+  'Instant search across everything',
+  'Category tree with live counts',
+  '5 sort modes incl. shuffle',
+  'Length filter (short / medium / long)',
+  'Emoji-only filter',
+  'Unused-only filter',
+  'Favorites-only filter',
+  'Comment of the Day',
+  'Recently used strip',
+  'Click any card to copy',
+  'Used ×N badges on cards',
+  'Native share button on cards',
+  'Remix any comment with AI',
+  'Roulette — random comment (R)',
+  'Send Mode — work through comments',
+  'Bulk select → copy all at once',
+  'Bulk save to stash',
+  'Cozy / compact density',
+  'Show-more pagination',
+  'Gemini + OpenRouter AI',
+  'Model picker, editable',
+  'Per-provider key storage (local only)',
+  'Show / hide API key',
+  'One-tap key test',
+  '15 comment styles',
+  'Girl POV / universal voices',
+  '6 post-type presets',
+  'Creativity slider',
+  'Post context with examples',
+  'Vibe reference for remixing',
+  'Extra custom instructions',
+  'Regenerate in one tap',
+  'Save all AI results to stash',
+  'AI history — last 10 batches',
+  'Smart result parsing & dedupe',
+  'Friendly AI error messages',
+  'Total copies + unique stats',
+  'Day streak tracking',
+  'Daily goal + progress bar',
+  'Top categories chart',
+  '14-day activity chart',
+  'Top 5 greatest hits',
+  'Confetti on milestones & goals',
+  'Add your own comments',
+  'Import a whole list at once',
+  'Inline editing with undo delete',
+  'Full .json backup & restore',
+  'Export library as .txt',
+  'Dark / light / auto theme',
+  'Keyboard shortcuts + guide (?)',
+  'Haptic feedback on copy',
+  'Optional click sound',
+  'Works 100% offline (except AI)',
+  'One single HTML file — no install'
+];
+function openHelp() {
+  const c = el('div');
+  c.appendChild(el('div', 'm-tag', '✦ AURUM v2.0'));
+  c.appendChild(el('h3', null, 'Shortcuts & guide'));
+  c.appendChild(el('p', 'm-sub', FEATURES.length + ' features, all yours. The ones you\'ll use most:'));
+  const sc = [['/', 'focus search'], ['R', 'roulette — random comment'], ['T', 'toggle theme'], ['1–5', 'jump between sections'], ['C', 'copy (inside roulette / send mode)'], ['Esc', 'close anything']];
+  const sl = el('div', 'shortcut-list');
+  sl.style.margin = '4px 0 14px';
+  sc.forEach(([k, d]) => {
+    const r = el('div', 'sc-row');
+    const keys = el('div', 'keys');
+    keys.appendChild(el('kbd', 'k', k));
+    r.appendChild(keys);
+    r.appendChild(document.createTextNode(d));
+    sl.appendChild(r);
+  });
+  c.appendChild(sl);
+  c.appendChild(el('div', 'm-tag', '✦ Everything inside'));
+  const fg = el('div', 'feat-grid');
+  FEATURES.forEach(f => fg.appendChild(el('div', 'fi', f)));
+  c.appendChild(fg);
+  const acts = el('div', 'm-acts');
+  acts.style.marginTop = '18px';
+  const ok = el('button', 'btn primary', 'Got it ✦');
+  ok.onclick = closeModal;
+  acts.appendChild(ok);
+  c.appendChild(acts);
+  openModal(c);
+}
+function openWelcome() {
+  const c = el('div');
+  c.appendChild(el('div', 'm-tag', '✦ AURUM v2.0'));
+  c.appendChild(el('h3', null, 'Welcome to your comment studio'));
+  c.appendChild(el('p', 'm-sub', '800 handcrafted comments, an AI writer, and everything you need to stay consistent — all in one file, all private.'));
+  const bullets = [
+    '800 comments across Universal + Girl POV vibes — click any card to copy',
+    'AI Studio writes fresh ones that fit the exact post — free Gemini or OpenRouter key',
+    'Roulette (R), Send Mode and Bulk for fast sessions — Insights tracks your streak'
+  ];
+  const fg = el('div', 'feat-grid');
+  fg.style.margin = '6px 0 18px';
+  bullets.forEach(b => fg.appendChild(el('div', 'fi', b)));
+  c.appendChild(fg);
+  const acts = el('div', 'm-acts');
+  const go = el('button', 'btn primary', 'Let\'s go ✦');
+  go.onclick = closeModal;
+  const tour = el('button', 'btn', 'Show all ' + FEATURES.length + ' features');
+  tour.onclick = () => { closeModal(); openHelp(); };
+  acts.append(go, tour);
+  c.appendChild(acts);
+  openModal(c);
+}
+
+/* ---------- toolbar bindings ---------- */
+function bindToolbar() {
+  $id('navToggle').addEventListener('click', () => {
+    if ($id('side').classList.contains('open')) closeDrawer(); else openDrawer();
+  });
+  $id('brandHome').addEventListener('click', () => setView('library'));
+  $id('helpBtn').addEventListener('click', openHelp);
+  $id('themeBtn').addEventListener('click', toggleTheme);
+  $id('rouletteTop').addEventListener('click', openRoulette);
+  $id('rouletteBtn').addEventListener('click', openRoulette);
+  $id('sendBtn').addEventListener('click', openSendMode);
+  $id('bulkBtn').addEventListener('click', () => toggleBulk());
+  $id('bulkCopy').addEventListener('click', bulkCopy);
+  $id('bulkStar').addEventListener('click', bulkStar);
+  $id('bulkCancel').addEventListener('click', () => toggleBulk(false));
+  $id('densityBtn').addEventListener('click', () => {
+    U.settings.density = U.settings.density === 'compact' ? 'cozy' : 'compact';
+    DB.set('settings', U.settings);
+    document.body.classList.toggle('compact', U.settings.density === 'compact');
+    $id('densityBtn').classList.toggle('on', U.settings.density === 'compact');
+    const sd = $id('setDensity'); if (sd) sd.value = U.settings.density;
+  });
+  $id('sortSel').addEventListener('change', e => {
+    S.sort = e.target.value;
+    if (S.sort === 'shuffle') shuffleRankMap = null;
+    S.shown = 60;
+    renderCards();
+  });
+  $id('lenSel').addEventListener('change', e => { S.len = e.target.value; S.shown = 60; renderCards(); });
+  $id('pillEmoji').addEventListener('click', e => { S.emojiOnly = !S.emojiOnly; e.currentTarget.classList.toggle('on', S.emojiOnly); S.shown = 60; renderCards(); });
+  $id('pillUnused').addEventListener('click', e => { S.unusedOnly = !S.unusedOnly; e.currentTarget.classList.toggle('on', S.unusedOnly); S.shown = 60; renderCards(); });
+  $id('pillFav').addEventListener('click', e => { S.favOnly = !S.favOnly; e.currentTarget.classList.toggle('on', S.favOnly); S.shown = 60; renderCards(); });
+  $id('moreBtn').addEventListener('click', () => { S.shown += 60; renderCards(); });
+}
+
+/* ---------- init ---------- */
+function init() {
+  applyTheme();
+  document.body.classList.toggle('compact', U.settings.density === 'compact');
+  $id('navToggle').innerHTML = svg('menu', 18);
+  $id('searchClear').innerHTML = svg('x', 14);
+  $id('helpBtn').innerHTML = svg('help', 17);
+  $id('rouletteTop').innerHTML = svg('shuffle', 15) + '<span class="btn-lbl">Roulette</span>';
+  $id('rouletteBtn').innerHTML = svg('shuffle', 17);
+  $id('densityBtn').innerHTML = svg('grid', 17);
+  $id('bulkBtn').innerHTML = svg('check', 15) + '<span class="btn-lbl">Bulk</span>';
+  $id('sendBtn').innerHTML = svg('send', 15) + '<span class="btn-lbl">Send Mode</span>';
+  $id('densityBtn').classList.toggle('on', U.settings.density === 'compact');
+  buildSideNav();
+  buildCatTree();
+  buildBottomNav();
+  bindSearch();
+  bindToolbar();
+  bindStudio();
+  bindTest();
+  bindSettings();
+  bindMyWords();
+  renderCotd();
+  renderRecent();
+  renderCards();
+  if (!DB.get('seen', false)) {
+    DB.set('seen', true);
+    openWelcome();
+  }
+}
+init();
+
+</script>
+</body>
+</html>

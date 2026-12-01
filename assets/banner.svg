@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="AURUM — Instagram Comment Studio">
+  <title>AURUM — Instagram Comment Studio</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1a"/>
+      <stop offset="1" stop-color="#121b30"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6e27a"/>
+      <stop offset="0.5" stop-color="#d4af37"/>
+      <stop offset="1" stop-color="#f6e27a"/>
+    </linearGradient>
+    <radialGradient id="glowG" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d4af37" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <ellipse cx="240" cy="80" rx="420" ry="220" fill="url(#glowG)"/>
+  <ellipse cx="1060" cy="360" rx="460" ry="240" fill="url(#glowB)"/>
+  <path d="M640 52 L654 86 L688 100 L654 114 L640 148 L626 114 L592 100 L626 86 Z" fill="url(#gold)"/>
+  <text x="640" y="205" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="100" font-weight="800" letter-spacing="16" fill="url(#gold)">AURUM</text>
+  <text x="640" y="248" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="10" fill="#cbd5e1">INSTAGRAM COMMENT STUDIO</text>
+  <rect x="500" y="266" width="280" height="2" rx="1" fill="url(#gold)" opacity="0.55"/>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600">
+    <rect x="228" y="292" width="200" height="46" rx="23" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.45)"/>
+    <text x="328" y="321" text-anchor="middle" fill="#e8c95c">800 COMMENTS</text>
+    <rect x="448" y="292" width="205" height="46" rx="23" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.45)"/>
+    <text x="550" y="321" text-anchor="middle" fill="#e8c95c">23 CATEGORIES</text>
+    <rect x="673" y="292" width="165" height="46" rx="23" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.45)"/>
+    <text x="755" y="321" text-anchor="middle" fill="#e8c95c">15 AI STYLES</text>
+    <rect x="858" y="292" width="195" height="46" rx="23" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.45)"/>
+    <text x="955" y="321" text-anchor="middle" fill="#e8c95c">1 FILE · 0 DEPS</text>
+  </g>
+  <text x="640" y="382" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" letter-spacing="3" fill="#64748b">CLICK · COPY · PASTE · GROW</text>
+</svg>

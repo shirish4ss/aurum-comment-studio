@@ -16,7 +16,7 @@
 
 ---
 
-![AURUM — Instagram Comment Studio](assets/preview.png)
+![AURUM — Instagram Comment Studio](assets/banner.svg)
 
 Comments are the cheapest reach on Instagram — but writing good ones all day burns you out. **AURUM** is a private comment studio: 800 ready-to-paste comments across 23 categories, an AI writer with 15 styles, and the stats that keep you consistent. Everything lives in one HTML file. No install, no account, no server.
 
@@ -27,6 +27,12 @@ Comments are the cheapest reach on Instagram — but writing good ones all day b
 3. **Click any comment** — it's on your clipboard. Paste it on Instagram.
 
 That's it. Favorites, stats and settings save automatically in your browser.
+
+## 📸 Sneak peek
+
+![AURUM — the comment library in dark theme](assets/preview.png)
+
+The library on first open — instant search, category chips, one-click copy.
 
 ## 📚 The library — 800 comments · 23 categories
 
@@ -87,7 +93,7 @@ Want it on your phone without downloading a file? This repo is GitHub Pages-read
 
 **Settings → Pages → Source: `main` / root → Save**
 
-Live at `https://<your-username>.github.io/aurum-comment-studio/` in about a minute.
+Live at `https://shirish4ss.github.io/aurum-comment-studio/` in about a minute.
 
 ## 📄 License
 
